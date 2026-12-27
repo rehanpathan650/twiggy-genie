@@ -63,10 +63,17 @@ export async function countRequests(key: string) {
   try {
     const store = remote ?? local();
     if (!store) return null;
-    const id = "limit:" + key + ":" + Math.floor(Date.now() / 60000);
-    const hits = await store.incr(id);
-    if (hits === 1) await store.expire(id, 120);
-    return hits;
+    // Start a fixed 60-second window on the first attempt, as in PostgreSQL.
+    const id = "limit:" + key;
+    const script = `
+      local hits = redis.call('INCR', KEYS[1])
+      if hits == 1 then redis.call('EXPIRE', KEYS[1], 60) end
+      return hits
+    `;
+    const hits = remote
+      ? await remote.eval(script, [id], [])
+      : await local()!.eval(script, 1, id);
+    return Number(hits);
   } catch {
     return null;
   }

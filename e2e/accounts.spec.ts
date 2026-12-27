@@ -148,6 +148,7 @@ test("sign up, onboard, edit preferences and log out", async ({ page }) => {
       "/profile",
     ]) {
       await page.goto(route);
+      if (route === "/") await page.waitForURL("**/home");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         route + " " + width,

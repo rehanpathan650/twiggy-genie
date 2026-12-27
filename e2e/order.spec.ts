@@ -78,6 +78,8 @@ test("authenticated Genie, checkout, group, history, tracking and responsive scr
     for (const route of [
       "/",
       "/login",
+      "/access",
+      "/access?purpose=reset",
       "/signup",
       "/onboarding",
       "/restaurants",
@@ -95,6 +97,7 @@ test("authenticated Genie, checkout, group, history, tracking and responsive scr
         timeout: 90000,
         waitUntil: "domcontentloaded",
       });
+      if (route === "/") await page.waitForURL("**/home");
       if (route !== "/missing" && r?.status() !== 200)
         issues.push([route, r?.status()]);
       await page.locator("main").waitFor();
