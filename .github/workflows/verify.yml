@@ -1,0 +1,48 @@
+name: Verify Twiggy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: twiggy
+          POSTGRES_PASSWORD: ci-local-only
+          POSTGRES_DB: twiggy
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U twiggy" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgresql://twiggy:ci-local-only@127.0.0.1:5432/twiggy
+      TEST_DATABASE: local
+      REDIS_URL: redis://127.0.0.1:6379
+      PW_CHANNEL: chromium
+      AI_DISABLED: '1'
+      TEST_BASE_URL: http://127.0.0.1:3102
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:setup
+      - name: Keep the disposable CI catalogue open independently of runner time
+        run: psql "$DATABASE_URL" -c "update restaurants set open_hours='00:00-23:59' where is_open"
+      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser checks
+        run: |
+          cp -r .next/static .next/standalone/.next/
+          HOSTNAME=127.0.0.1 PORT=3102 node .next/standalone/server.js &
+          curl --retry 10 --retry-connrefused --retry-delay 2 -f "$TEST_BASE_URL/api/health"
+          npm run e2e
+      - run: docker build -t twiggy-ci .
+
