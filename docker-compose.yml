@@ -1,0 +1,43 @@
+name: twiggy-genie
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: twiggy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "twiggy", "-d", "twiggy"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment: &env
+      DATABASE_URL: postgresql://twiggy:${POSTGRES_PASSWORD}@postgres:5432/twiggy
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+  app:
+    build:
+      context: .
+      target: runtime
+    environment: *env
+    ports: ["127.0.0.1:3100:3000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+volumes:
+  pgdata:

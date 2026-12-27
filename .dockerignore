@@ -3,3 +3,7 @@ node_modules
 *.db*
 *.zip
 .env*
+.next
+.vercel
+*.log
+*.tsbuildinfo

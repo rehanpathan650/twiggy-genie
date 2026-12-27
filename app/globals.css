@@ -1,0 +1,112 @@
+@import "tailwindcss";
+:root {
+  background: #fbf8ef;
+  color: #213d31;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 5%;
+}
+header,
+section,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 20px 0;
+  border-bottom: 1px solid #d9d9ca;
+}
+strong {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+strong span,
+em {
+  color: #be401d;
+}
+section {
+  padding: 44px 0;
+}
+section p {
+  font: bold 12px monospace;
+  letter-spacing: 2px;
+}
+svg {
+  width: 36%;
+  max-width: 320px;
+}
+h1 {
+  font: clamp(42px, 6vw, 84px) / 0.99 Georgia;
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+}
+nav {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+button {
+  border: 1px solid #abb6ad;
+  border-radius: 30px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: #213d31;
+  color: white;
+}
+button:hover {
+  border-color: #be401d;
+}
+button:focus-visible {
+  outline: 3px solid #be401d;
+  outline-offset: 2px;
+}
+h2 {
+  font: 28px Georgia;
+  margin: 36px 0 18px;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 14px;
+}
+li {
+  background: white;
+  border: 1px solid #e4e3d9;
+  border-radius: 16px;
+  padding: 20px;
+}
+li span {
+  float: right;
+  font-size: 14px;
+  color: #20613f;
+}
+li div,
+footer {
+  color: #54665b;
+  font-size: 14px;
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  section {
+    padding: 30px 0;
+  }
+  svg {
+    width: 28%;
+  }
+  button {
+    padding: 9px 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  section div div {
+    font-size: 13px;
+  }
+}

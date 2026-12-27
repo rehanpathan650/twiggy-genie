@@ -1,0 +1,9 @@
+.env*
+*.db*
+*.zip
+*.log
+brief.md
+data/*.csv
+tests
+*.tsbuildinfo
+.git
