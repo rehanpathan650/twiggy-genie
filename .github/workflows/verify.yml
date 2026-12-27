@@ -22,7 +22,7 @@ jobs:
       DATABASE_URL: postgresql://twiggy:ci-local-only@127.0.0.1:5432/twiggy
       TEST_DATABASE: local
       REDIS_URL: redis://127.0.0.1:6379
-      PW_CHANNEL: chromium
+      PW_CHANNEL: chrome
       AI_DISABLED: '1'
       TEST_BASE_URL: http://127.0.0.1:3102
     steps:
@@ -37,7 +37,7 @@ jobs:
         run: psql "$DATABASE_URL" -c "update restaurants set open_hours='00:00-23:59' where is_open"
       - run: npm run lint && npm run typecheck && npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - name: Browser checks
         run: |
           cp -r .next/static .next/standalone/.next/

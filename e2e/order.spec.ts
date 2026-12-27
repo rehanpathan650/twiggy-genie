@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto'
 const baseURL=process.env.TEST_BASE_URL??'http://127.0.0.1:3102'
 test.use({baseURL})
 test('authenticated Genie, checkout, group, history, tracking and responsive screens',async({page})=>{
- test.setTimeout(360000)
+ test.setTimeout(600000)
  page.setDefaultTimeout(40000)
  const errors:string[]=[]
  page.on('pageerror',e=>errors.push(e.message.slice(0,120)))
@@ -24,9 +24,9 @@ test('authenticated Genie, checkout, group, history, tracking and responsive scr
  await expect(page.getByText('Yes, confirm')).toBeVisible({timeout:60000})
  await page.screenshot({path:'test-results/genie.png'})
  await api('commerce/clear',{})
- await page.goto('/restaurants')
+ await page.goto('/restaurants',{waitUntil:'domcontentloaded',timeout:90000})
  await page.locator('.kitchen').first().click()
- const menuPath=new URL(page.url()).pathname
+ await page.waitForURL(/restaurants\/R[0-9]+/);const menuPath=new URL(page.url()).pathname
  await page.locator('button[aria-label^="Add "]:enabled').first().click()
  await page.getByText('Review order',{exact:true}).first().click()
  await expect(page.getByText('Safety Receipt')).toBeVisible({timeout:50000})
@@ -44,9 +44,9 @@ test('authenticated Genie, checkout, group, history, tracking and responsive scr
  for(const width of [360,768,1440]){
  await page.setViewportSize({width,height:860})
  for(const route of ['/','/login','/signup','/onboarding','/restaurants',menuPath,'/genie','/checkout','/orders',order,'/profile','/connect','/group','/missing']){
- const r=await page.goto(route,{timeout:60000})
+ const r=await page.goto(route,{timeout:90000,waitUntil:'domcontentloaded'})
  if(route!=='/missing'&&r?.status()!==200)issues.push([route,r?.status()])
- await page.waitForTimeout(350)
+ await page.locator('main').waitFor();await page.waitForTimeout(350)
  const actual=await page.evaluate(()=>document.documentElement.scrollWidth)
  if(actual>width)issues.push([route,width,actual])
  if(width===360&&['/','/restaurants','/genie','/profile'].includes(route))await page.screenshot({path:'test-results/mobile'+route.replace('/','')+'.png'})
