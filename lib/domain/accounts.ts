@@ -7,13 +7,14 @@ import { z } from "zod";
 import { apiTokens, users, profiles, sessions, rateLimits } from "./schema";
 import { cities, type Profile } from "./inputs";
 
-import {countRequests} from './redis'
+import { countRequests } from "./redis";
 let pool: Pool | undefined;
 export function db() {
   pool ??= new Pool({
     connectionString: z
       .url({ protocol: /^postgres(ql)?$/ })
-      .parse(process.env.DATABASE_URL).replace(/sslmode=require(?=&|$)/,'sslmode=verify-full'),
+      .parse(process.env.DATABASE_URL)
+      .replace(/sslmode=require(?=&|$)/, "sslmode=verify-full"),
     max: 4,
     connectionTimeoutMillis: 10000,
     idleTimeoutMillis: 10000,
@@ -36,7 +37,11 @@ const expiry = (seconds: number) => new Date(Date.now() + seconds * 1000);
 
 export async function limit(scope: string, source: string, max: number) {
   const key = digest(scope + ":" + source);
-  const redisHits=await countRequests(key);if(redisHits!==null){if(redisHits>max)throw new AccountError(429,"Too many requests.");return}
+  const redisHits = await countRequests(key);
+  if (redisHits !== null) {
+    if (redisHits > max) throw new AccountError(429, "Too many requests.");
+    return;
+  }
   const expired = sql`${rateLimits.expiresAt} <= now()`;
   const [row] = await db()
     .insert(rateLimits)
@@ -91,13 +96,11 @@ export async function authenticate(
           409,
           "Could not create an account. Try logging in.",
         );
-      await tx
-        .insert(sessions)
-        .values({
-          hash: digest(session),
-          userId: user.id,
-          expiresAt: expiry(sessionAge),
-        });
+      await tx.insert(sessions).values({
+        hash: digest(session),
+        userId: user.id,
+        expiresAt: expiry(sessionAge),
+      });
     });
     return session;
   }
@@ -144,23 +147,19 @@ export async function evalToken(
   const token = secret();
   await db().transaction(async (tx) => {
     const [user] = await tx.insert(users).values({}).returning();
-    await tx
-      .insert(profiles)
-      .values({
-        ...profile,
-        userId: user.id,
-        lat,
-        lng,
-        address: profile.city + " city centre",
-      });
-    await tx
-      .insert(apiTokens)
-      .values({
-        userId: user.id,
-        name: "Evaluation",
-        tokenHash: digest(token),
-        expiresAt: expiry(86400),
-      });
+    await tx.insert(profiles).values({
+      ...profile,
+      userId: user.id,
+      lat,
+      lng,
+      address: profile.city + " city centre",
+    });
+    await tx.insert(apiTokens).values({
+      userId: user.id,
+      name: "Evaluation",
+      tokenHash: digest(token),
+      expiresAt: expiry(86400),
+    });
   });
   return token;
 }
@@ -221,5 +220,3 @@ export async function revoke(userId: string, id: string) {
     .returning({ id: apiTokens.id });
   if (!changed.length) throw new AccountError(404, "Token not found.");
 }
-
-

@@ -9,7 +9,8 @@ import {
   index,
   primaryKey,
   check,
-  pgEnum, jsonb,
+  pgEnum,
+  jsonb,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -124,7 +125,8 @@ export const carts = pgTable("carts", {
   id: id(),
   userId: owner().unique(),
   restaurantId: restaurant(),
-  requestBudget: integer("request_budget"), restrictions:jsonb(),
+  requestBudget: integer("request_budget"),
+  restrictions: jsonb(),
 });
 const dish = () =>
   text("dish_id")
@@ -136,7 +138,8 @@ export const cartItems = pgTable(
     cartId: uuid("cart_id")
       .notNull()
       .references(() => carts.id, { onDelete: "cascade" }),
-    members:jsonb(),dishId: dish(),
+    members: jsonb(),
+    dishId: dish(),
     quantity: integer().notNull(),
   },
   (t) => [
@@ -149,7 +152,8 @@ export const confirmations = pgTable(
   {
     id: id(),
     userId: owner(),
-    receipt:jsonb(),cartHash: text("cart_hash").notNull(),
+    receipt: jsonb(),
+    cartHash: text("cart_hash").notNull(),
     total: integer().notNull(),
     createdAt: created(),
     expiresAt: expires(),
@@ -172,7 +176,8 @@ export const orders = pgTable(
       .references(() => confirmations.id),
     total: integer().notNull(),
     address: text().notNull(),
-    receipt:jsonb(), etaMinutes: integer("eta_minutes").notNull(),
+    receipt: jsonb(),
+    etaMinutes: integer("eta_minutes").notNull(),
     createdAt: created(),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
   },
@@ -187,7 +192,8 @@ export const orderItems = pgTable(
     orderId: uuid("order_id")
       .notNull()
       .references(() => orders.id),
-    members:jsonb(),dishId: dish(),
+    members: jsonb(),
+    dishId: dish(),
     name: text().notNull(),
     unitPrice: integer("unit_price").notNull(),
     quantity: integer().notNull(),
@@ -218,10 +224,22 @@ export const rateLimits = pgTable(
   (t) => [index("rate_limit_expiry").on(t.expiresAt)],
 );
 
-export const conversations=pgTable('conversations',{
- id:id(),userId:owner(),title:text().notNull(),messages:jsonb().notNull(),state:jsonb().notNull(),
- updated:timestamp('updated',{withTimezone:true}).defaultNow().notNull()
-},t=>[index('chat_owner').on(t.userId,t.updated)])
-export const groups=pgTable('groups',{
- hash:text().primaryKey(),userId:owner().unique(),expiresAt:expires()
-})
+export const conversations = pgTable(
+  "conversations",
+  {
+    id: id(),
+    userId: owner(),
+    title: text().notNull(),
+    messages: jsonb().notNull(),
+    state: jsonb().notNull(),
+    updated: timestamp("updated", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("chat_owner").on(t.userId, t.updated)],
+);
+export const groups = pgTable("groups", {
+  hash: text().primaryKey(),
+  userId: owner().unique(),
+  expiresAt: expires(),
+});

@@ -9,7 +9,6 @@ import {
   UserRound,
   Moon,
   Sun,
-
   Soup,
 } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -29,7 +28,8 @@ export function Button({
   ...props
 }: ComponentProps<"button"> & VariantProps<typeof buttonVariants>) {
   return (
-    <button type="submit"
+    <button
+      type="submit"
       data-slot="button"
       className={twMerge(buttonVariants({ variant }), className)}
       {...props}
@@ -47,7 +47,8 @@ export function Mark() {
 function Theme() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
-    <button type="button"
+    <button
+      type="button"
       className="icon"
       aria-label="Toggle colour theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
@@ -57,9 +58,10 @@ function Theme() {
     </button>
   );
 }
-const links = [["/genie","Genie",Sparkles],
+const links = [
+  ["/genie", "Genie", Sparkles],
   ["/restaurants", "Restaurants", Utensils],
-  ["/orders","Orders",ReceiptText],
+  ["/orders", "Orders", ReceiptText],
   ["/profile", "Profile", UserRound],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
@@ -67,56 +69,56 @@ export function Shell({ children }: { children: ReactNode }) {
   const publicPage = ["/", "/login", "/signup", "/onboarding"].includes(path);
   return (
     <ThemeProvider attribute="class" defaultTheme="system">
-      
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <header>
-          <div className="wrap bar">
-            <Link prefetch={false} href="/" className="brand">
-              <Mark />
-              Twiggy Genie
-            </Link>
-            {!publicPage && (
-              <nav aria-label="Main">
-                {links.map(([href, label, Icon]) => (
-                  <Link prefetch={false}
-                    key={href}
-                    href={href}
-                    aria-current={path.startsWith(href) ? "page" : undefined}
-                  >
-                    <Icon size={18} />
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-            )}
-            <div className="row">
-              <Theme />
-              {publicPage ? (
-                <>
-                  <Link prefetch={false} className="wide" href="/restaurants">
-                    Restaurants
-                  </Link>
-                  <Link prefetch={false}
-                    className="btn outlineBtn"
-                    href={path === "/login" ? "/signup" : "/login"}
-                  >
-                    {path === "/login" ? "Sign up" : "Log in"}
-                  </Link>
-                </>
-              ) : (
-                <Link prefetch={false} href="/connect" className="connectLink">
-                  Connect
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header>
+        <div className="wrap bar">
+          <Link prefetch={false} href="/" className="brand">
+            <Mark />
+            Twiggy Genie
+          </Link>
+          {!publicPage && (
+            <nav aria-label="Main">
+              {links.map(([href, label, Icon]) => (
+                <Link
+                  prefetch={false}
+                  key={href}
+                  href={href}
+                  aria-current={path.startsWith(href) ? "page" : undefined}
+                >
+                  <Icon size={18} />
+                  {label}
                 </Link>
-              )}
-            </div>
+              ))}
+            </nav>
+          )}
+          <div className="row">
+            <Theme />
+            {publicPage ? (
+              <>
+                <Link prefetch={false} className="wide" href="/restaurants">
+                  Restaurants
+                </Link>
+                <Link
+                  prefetch={false}
+                  className="btn outlineBtn"
+                  href={path === "/login" ? "/signup" : "/login"}
+                >
+                  {path === "/login" ? "Sign up" : "Log in"}
+                </Link>
+              </>
+            ) : (
+              <Link prefetch={false} href="/connect" className="connectLink">
+                Connect
+              </Link>
+            )}
           </div>
-        </header>
-        <main id="main" className={"wrap " + (publicPage ? "" : "withTabs")}>
-          {children}
-        </main>
-      
+        </div>
+      </header>
+      <main id="main" className={"wrap " + (publicPage ? "" : "withTabs")}>
+        {children}
+      </main>
     </ThemeProvider>
   );
 }
@@ -142,4 +144,3 @@ export function Empty({
     </section>
   );
 }
-

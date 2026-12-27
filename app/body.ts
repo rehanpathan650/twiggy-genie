@@ -1,5 +1,5 @@
-import {NextRequest} from 'next/server'
-import {AccountError} from '../lib/domain/accounts'
+import { NextRequest } from "next/server";
+import { AccountError } from "../lib/domain/accounts";
 export async function readBody(req: NextRequest) {
   if (req.headers.get("content-type")?.split(";")[0] !== "application/json")
     throw new AccountError(415, "JSON required.");
@@ -19,4 +19,3 @@ export async function readBody(req: NextRequest) {
   }
   return JSON.parse(new TextDecoder().decode(bytes.subarray(0, n))) as unknown;
 }
-

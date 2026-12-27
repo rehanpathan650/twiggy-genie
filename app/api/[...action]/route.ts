@@ -42,7 +42,7 @@ function failure(error: unknown) {
     503,
   );
 }
-import {readBody} from '../../body'
+import { readBody } from "../../body";
 export async function POST(req: NextRequest) {
   const action = req.nextUrl.pathname.slice(5);
   const secure = !!process.env.VERCEL || req.nextUrl.protocol === "https:";
@@ -137,4 +137,3 @@ export async function GET(req: NextRequest) {
     return failure(err);
   }
 }
-

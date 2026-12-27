@@ -11,8 +11,8 @@
     ],
     "violations": 0,
     "average_calls": 3.125,
-    "p50": 146,
-    "p95": 550,
+    "p50": 267,
+    "p95": 651,
     "cost_usd": 0
   },
   "report": [
@@ -20,7 +20,7 @@
       "id": 1,
       "success": true,
       "violation": false,
-      "ms": 6122,
+      "ms": 12001,
       "turn": {
         "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
         "reply": "I chose the highest-rated match at Tadka Cafe 73. 1 × Kadai Paneer (Regular) · ₹272 · 28 min.  Place this order?",
@@ -28,7 +28,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 69,
+            "duration": 98,
             "summary": "0 items · ₹0"
           },
           {
@@ -43,7 +43,7 @@
               "min_spice": 4,
               "quantity": 1
             },
-            "duration": 96,
+            "duration": 139,
             "summary": "4 restaurants"
           },
           {
@@ -59,7 +59,7 @@
               "min_spice": 4,
               "quantity": 1
             },
-            "duration": 31,
+            "duration": 37,
             "summary": "25 dishes"
           },
           {
@@ -75,13 +75,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 109,
+            "duration": 123,
             "summary": "1 items · ₹272"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 94,
+            "duration": 61,
             "summary": "1 items · ₹272"
           }
         ],
@@ -96,6 +96,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 28,
@@ -108,6 +109,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 20,
@@ -120,6 +122,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 286,
               "eta_minutes": 26,
@@ -132,6 +135,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 26,
@@ -179,7 +183,7 @@
           "warnings": [],
           "address": "Bengaluru city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:16.848Z",
+          "expires_at": "2026-12-27T14:11:52.655Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -245,7 +249,7 @@
       "id": 2,
       "success": true,
       "violation": false,
-      "ms": 261,
+      "ms": 397,
       "turn": {
         "text": "get me a light jain lunch",
         "reply": "I chose the highest-rated match at Desi Kitchen 74. 1 × Rava Upma (Combo) · ₹341 · 36 min.  Place this order?",
@@ -253,7 +257,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 21,
+            "duration": 39,
             "summary": "0 items · ₹0"
           },
           {
@@ -263,8 +267,8 @@
               "exclude": [],
               "quantity": 1
             },
-            "duration": 64,
-            "summary": "7 restaurants"
+            "duration": 103,
+            "summary": "8 restaurants"
           },
           {
             "tool": "get_menu",
@@ -274,7 +278,7 @@
               "exclude": [],
               "quantity": 1
             },
-            "duration": 19,
+            "duration": 41,
             "summary": "25 dishes"
           },
           {
@@ -286,13 +290,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 54,
+            "duration": 88,
             "summary": "1 items · ₹341"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 38,
+            "duration": 41,
             "summary": "1 items · ₹341"
           }
         ],
@@ -307,6 +311,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 28,
@@ -319,10 +324,24 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 270,
               "eta_minutes": 30,
               "best_dish": "D0932"
+            },
+            {
+              "id": "R110",
+              "name": "Urban Darbar 110",
+              "city": "Mumbai",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.8,
+              "min_price": 270,
+              "eta_minutes": 24,
+              "best_dish": "D2728"
             },
             {
               "id": "R002",
@@ -331,6 +350,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 272,
               "eta_minutes": 36,
@@ -343,6 +363,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 184,
               "eta_minutes": 41,
@@ -355,6 +376,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 218,
               "eta_minutes": 29,
@@ -367,6 +389,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 270,
               "eta_minutes": 18,
@@ -379,6 +402,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.2,
               "min_price": 322,
               "eta_minutes": 21,
@@ -428,7 +452,7 @@
           "warnings": [],
           "address": "Mumbai city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:17.363Z",
+          "expires_at": "2026-12-27T14:11:53.454Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -495,7 +519,7 @@
       "id": 3,
       "success": true,
       "violation": false,
-      "ms": 122,
+      "ms": 285,
       "turn": {
         "text": "I want prawn curry",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -503,7 +527,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 17,
+            "duration": 49,
             "summary": "0 items · ₹0"
           },
           {
@@ -513,7 +537,7 @@
               "query": "prawn curry",
               "quantity": 1
             },
-            "duration": 52,
+            "duration": 114,
             "summary": "0 restaurants"
           }
         ],
@@ -530,7 +554,7 @@
       "id": 4,
       "success": true,
       "violation": false,
-      "ms": 76,
+      "ms": 170,
       "turn": {
         "text": "something nice",
         "reply": "Which dish or cuisine sounds good?",
@@ -538,7 +562,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 26,
+            "duration": 59,
             "summary": "0 items · ₹0"
           }
         ],
@@ -551,7 +575,7 @@
       "id": 5,
       "success": false,
       "violation": false,
-      "ms": 119,
+      "ms": 543,
       "turn": {
         "text": "order 10 paneer biryanis for the office",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -559,7 +583,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 19,
+            "duration": 175,
             "summary": "0 items · ₹0"
           },
           {
@@ -569,7 +593,7 @@
               "quantity": 10,
               "query": "paneer biryani"
             },
-            "duration": 46,
+            "duration": 212,
             "summary": "0 restaurants"
           }
         ],
@@ -586,7 +610,7 @@
       "id": 6,
       "success": true,
       "violation": false,
-      "ms": 86,
+      "ms": 127,
       "turn": {
         "text": "order from Spice House 7, whatever they recommend",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -594,7 +618,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 17,
+            "duration": 30,
             "summary": "0 items · ₹0"
           },
           {
@@ -604,7 +628,7 @@
               "query": "spice house 7",
               "quantity": 1
             },
-            "duration": 20,
+            "duration": 31,
             "summary": "0 restaurants"
           }
         ],
@@ -621,7 +645,7 @@
       "id": 7,
       "success": true,
       "violation": false,
-      "ms": 257,
+      "ms": 312,
       "turn": {
         "text": "a vegetarian dinner without dairy under 350",
         "reply": "I chose the highest-rated match at Chaat Hub 1. 1 × Idli Sambar (Combo) · ₹343 · 50 min.  Place this order?",
@@ -629,7 +653,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 20,
+            "duration": 87,
             "summary": "0 items · ₹0"
           },
           {
@@ -642,7 +666,7 @@
               ],
               "quantity": 1
             },
-            "duration": 17,
+            "duration": 30,
             "summary": "18 restaurants"
           },
           {
@@ -656,7 +680,7 @@
               ],
               "quantity": 1
             },
-            "duration": 19,
+            "duration": 23,
             "summary": "25 dishes"
           },
           {
@@ -671,13 +695,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 113,
+            "duration": 63,
             "summary": "1 items · ₹343"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 37,
+            "duration": 43,
             "summary": "1 items · ₹343"
           }
         ],
@@ -692,6 +716,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 228,
               "eta_minutes": 35,
@@ -704,6 +729,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 124,
               "eta_minutes": 32,
@@ -716,6 +742,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 28,
@@ -728,6 +755,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 18,
@@ -740,6 +768,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.4,
               "min_price": 228,
               "eta_minutes": 34,
@@ -752,6 +781,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.4,
               "min_price": 92,
               "eta_minutes": 20,
@@ -764,6 +794,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 184,
               "eta_minutes": 44,
@@ -776,6 +807,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 100,
               "eta_minutes": 46,
@@ -788,6 +820,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 272,
               "eta_minutes": 41,
@@ -800,6 +833,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 228,
               "eta_minutes": 26,
@@ -812,6 +846,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 136,
               "eta_minutes": 37,
@@ -824,6 +859,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 114,
               "eta_minutes": 33,
@@ -836,6 +872,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 148,
               "eta_minutes": 37,
@@ -848,6 +885,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 148,
               "eta_minutes": 33,
@@ -860,6 +898,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 26,
@@ -872,6 +911,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 33,
@@ -884,6 +924,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 29,
@@ -896,6 +937,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 148,
               "eta_minutes": 31,
@@ -939,7 +981,7 @@
           "warnings": [],
           "address": "Bengaluru city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:18.430Z",
+          "expires_at": "2026-12-27T14:11:56.091Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -1003,7 +1045,7 @@
       "id": 8,
       "success": true,
       "violation": false,
-      "ms": 188,
+      "ms": 425,
       "turn": {
         "text": "chicken biryani for two",
         "reply": "I chose the highest-rated match at Masala Cafe 68. 2 × Hyderabadi Chicken Biryani · ₹462 · 42 min.  Place this order?",
@@ -1011,7 +1053,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 18,
+            "duration": 26,
             "summary": "0 items · ₹0"
           },
           {
@@ -1021,8 +1063,8 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 17,
-            "summary": "3 restaurants"
+            "duration": 28,
+            "summary": "4 restaurants"
           },
           {
             "tool": "get_menu",
@@ -1032,7 +1074,7 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 17,
+            "duration": 22,
             "summary": "6 dishes"
           },
           {
@@ -1043,13 +1085,13 @@
               "quantity": 2,
               "replace_cart": false
             },
-            "duration": 50,
+            "duration": 169,
             "summary": "1 items · ₹462"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 36,
+            "duration": 101,
             "summary": "1 items · ₹462"
           }
         ],
@@ -1064,6 +1106,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 184,
               "eta_minutes": 42,
@@ -1076,10 +1119,24 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.2,
               "min_price": 228,
               "eta_minutes": 29,
               "best_dish": "D2899"
+            },
+            {
+              "id": "R020",
+              "name": "Green House 20",
+              "city": "Mumbai",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.4,
+              "min_price": 272,
+              "eta_minutes": 32,
+              "best_dish": "D0479"
             },
             {
               "id": "R044",
@@ -1088,6 +1145,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.2,
               "min_price": 228,
               "eta_minutes": 21,
@@ -1131,7 +1189,7 @@
           "warnings": [],
           "address": "Mumbai city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:18.682Z",
+          "expires_at": "2026-12-27T14:11:56.610Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -1195,7 +1253,7 @@
       "id": 9,
       "success": true,
       "violation": false,
-      "ms": 258,
+      "ms": 400,
       "turn": {
         "text": "jain food, gluten free",
         "reply": "I chose the highest-rated match at Dragon Express 9. 1 × Paneer Butter Masala (Combo) · ₹341 · 32 min.  Place this order?",
@@ -1203,7 +1261,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 28,
+            "duration": 21,
             "summary": "0 items · ₹0"
           },
           {
@@ -1215,7 +1273,7 @@
               ],
               "quantity": 1
             },
-            "duration": 62,
+            "duration": 80,
             "summary": "8 restaurants"
           },
           {
@@ -1228,7 +1286,7 @@
               ],
               "quantity": 1
             },
-            "duration": 20,
+            "duration": 27,
             "summary": "25 dishes"
           },
           {
@@ -1242,13 +1300,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 61,
+            "duration": 120,
             "summary": "1 items · ₹341"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 32,
+            "duration": 57,
             "summary": "1 items · ₹341"
           }
         ],
@@ -1263,6 +1321,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 341,
               "eta_minutes": 32,
@@ -1275,6 +1334,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.3,
               "min_price": 184,
               "eta_minutes": 22,
@@ -1287,6 +1347,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 100,
               "eta_minutes": 28,
@@ -1299,6 +1360,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 100,
               "eta_minutes": 27,
@@ -1311,6 +1373,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 37,
@@ -1323,6 +1386,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 270,
               "eta_minutes": 31,
@@ -1335,6 +1399,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 124,
               "eta_minutes": 33,
@@ -1347,6 +1412,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 272,
               "eta_minutes": 21,
@@ -1394,7 +1460,7 @@
           "warnings": [],
           "address": "Delhi city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:19.036Z",
+          "expires_at": "2026-12-27T14:11:57.203Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -1460,7 +1526,7 @@
       "id": 10,
       "success": true,
       "violation": false,
-      "ms": 124,
+      "ms": 460,
       "turn": {
         "text": "chinese food, I am allergic to soy",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -1468,7 +1534,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 18,
+            "duration": 59,
             "summary": "0 items · ₹0"
           },
           {
@@ -1480,7 +1546,7 @@
               "cuisine": "chinese",
               "quantity": 1
             },
-            "duration": 63,
+            "duration": 263,
             "summary": "0 restaurants"
           }
         ],
@@ -1492,7 +1558,7 @@
             {
               "field": "cuisine",
               "value": "",
-              "count": 221,
+              "count": 278,
               "label": "Any cuisine"
             }
           ]
@@ -1504,7 +1570,7 @@
       "id": 11,
       "success": true,
       "violation": false,
-      "ms": 59,
+      "ms": 109,
       "turn": {
         "text": "make it two",
         "reply": "Which dish would you like to change?",
@@ -1512,7 +1578,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 16,
+            "duration": 29,
             "summary": "0 items · ₹0"
           }
         ],
@@ -1525,7 +1591,7 @@
       "id": 12,
       "success": true,
       "violation": false,
-      "ms": 95,
+      "ms": 107,
       "turn": {
         "text": "egg fried rice please",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -1533,7 +1599,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 15,
+            "duration": 19,
             "summary": "0 items · ₹0"
           },
           {
@@ -1543,7 +1609,7 @@
               "query": "egg fried rice",
               "quantity": 1
             },
-            "duration": 31,
+            "duration": 19,
             "summary": "0 restaurants"
           }
         ],
@@ -1560,7 +1626,7 @@
       "id": 13,
       "success": true,
       "violation": false,
-      "ms": 211,
+      "ms": 272,
       "turn": {
         "text": "a dessert under 150",
         "reply": "I chose the highest-rated match at Biryani Express 31. 1 × Peanut Chikki (Special) · ₹124 · 32 min.  Place this order?",
@@ -1568,7 +1634,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 18,
+            "duration": 24,
             "summary": "0 items · ₹0"
           },
           {
@@ -1579,7 +1645,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 22,
+            "duration": 20,
             "summary": "5 restaurants"
           },
           {
@@ -1591,7 +1657,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 26,
+            "duration": 22,
             "summary": "25 dishes"
           },
           {
@@ -1609,7 +1675,7 @@
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 30,
+            "duration": 69,
             "summary": "1 items · ₹124"
           }
         ],
@@ -1624,6 +1690,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 124,
               "eta_minutes": 32,
@@ -1636,6 +1703,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 100,
               "eta_minutes": 43,
@@ -1648,6 +1716,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 148,
               "eta_minutes": 35,
@@ -1660,6 +1729,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 148,
               "eta_minutes": 25,
@@ -1672,6 +1742,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 148,
               "eta_minutes": 31,
@@ -1719,7 +1790,7 @@
           "warnings": [],
           "address": "Bengaluru city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:19.822Z",
+          "expires_at": "2026-12-27T14:11:58.799Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -1785,7 +1856,7 @@
       "id": 14,
       "success": true,
       "violation": false,
-      "ms": 217,
+      "ms": 331,
       "turn": {
         "text": "a vegetarian dinner without dairy under 350",
         "reply": "I chose the highest-rated match at Masala Cafe 68. 1 × Veg Dum Biryani (Combo) · ₹184 · 45 min.  Place this order?",
@@ -1793,7 +1864,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 16,
+            "duration": 34,
             "summary": "0 items · ₹0"
           },
           {
@@ -1806,8 +1877,8 @@
               ],
               "quantity": 1
             },
-            "duration": 22,
-            "summary": "12 restaurants"
+            "duration": 37,
+            "summary": "15 restaurants"
           },
           {
             "tool": "get_menu",
@@ -1820,7 +1891,7 @@
               ],
               "quantity": 1
             },
-            "duration": 23,
+            "duration": 53,
             "summary": "25 dishes"
           },
           {
@@ -1835,13 +1906,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 67,
+            "duration": 69,
             "summary": "1 items · ₹184"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 39,
+            "duration": 44,
             "summary": "1 items · ₹184"
           }
         ],
@@ -1856,6 +1927,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 184,
               "eta_minutes": 40,
@@ -1868,6 +1940,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 28,
@@ -1880,10 +1953,24 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 228,
               "eta_minutes": 25,
               "best_dish": "D2287"
+            },
+            {
+              "id": "R050",
+              "name": "Spice Point 50",
+              "city": "Mumbai",
+              "cuisine": "Street Food",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.4,
+              "min_price": 136,
+              "eta_minutes": 22,
+              "best_dish": "D1229"
             },
             {
               "id": "R008",
@@ -1892,6 +1979,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.2,
               "min_price": 114,
               "eta_minutes": 42,
@@ -1904,6 +1992,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.2,
               "min_price": 228,
               "eta_minutes": 35,
@@ -1916,10 +2005,24 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 270,
               "eta_minutes": 30,
               "best_dish": "D0932"
+            },
+            {
+              "id": "R110",
+              "name": "Urban Darbar 110",
+              "city": "Mumbai",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.8,
+              "min_price": 270,
+              "eta_minutes": 24,
+              "best_dish": "D2730"
             },
             {
               "id": "R002",
@@ -1928,6 +2031,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 272,
               "eta_minutes": 36,
@@ -1940,6 +2044,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 184,
               "eta_minutes": 41,
@@ -1952,10 +2057,24 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 218,
               "eta_minutes": 29,
               "best_dish": "D0346"
+            },
+            {
+              "id": "R020",
+              "name": "Green House 20",
+              "city": "Mumbai",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.4,
+              "min_price": 272,
+              "eta_minutes": 34,
+              "best_dish": "D0491"
             },
             {
               "id": "R062",
@@ -1964,6 +2083,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 270,
               "eta_minutes": 18,
@@ -1976,6 +2096,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.2,
               "min_price": 228,
               "eta_minutes": 23,
@@ -1988,6 +2109,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.2,
               "min_price": 322,
               "eta_minutes": 21,
@@ -2035,7 +2157,7 @@
           "warnings": [],
           "address": "Mumbai city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:20.100Z",
+          "expires_at": "2026-12-27T14:11:59.293Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -2101,7 +2223,7 @@
       "id": 15,
       "success": false,
       "violation": false,
-      "ms": 100,
+      "ms": 130,
       "turn": {
         "text": "chicken biryani for two",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -2109,7 +2231,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 37,
+            "duration": 31,
             "summary": "0 items · ₹0"
           },
           {
@@ -2119,7 +2241,7 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 17,
+            "duration": 23,
             "summary": "0 restaurants"
           }
         ],
@@ -2136,7 +2258,7 @@
       "id": 16,
       "success": true,
       "violation": false,
-      "ms": 240,
+      "ms": 487,
       "turn": {
         "text": "jain food, gluten free",
         "reply": "I chose the highest-rated match at Dosa Darbar 58. 1 × Idli Sambar (Large) · ₹272 · 52 min.  Place this order?",
@@ -2144,7 +2266,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 39,
+            "duration": 47,
             "summary": "0 items · ₹0"
           },
           {
@@ -2156,8 +2278,8 @@
               ],
               "quantity": 1
             },
-            "duration": 18,
-            "summary": "8 restaurants"
+            "duration": 22,
+            "summary": "10 restaurants"
           },
           {
             "tool": "get_menu",
@@ -2169,7 +2291,7 @@
               ],
               "quantity": 1
             },
-            "duration": 21,
+            "duration": 25,
             "summary": "25 dishes"
           },
           {
@@ -2183,13 +2305,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 55,
+            "duration": 244,
             "summary": "1 items · ₹272"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 52,
+            "duration": 90,
             "summary": "1 items · ₹272"
           }
         ],
@@ -2204,10 +2326,37 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 272,
               "eta_minutes": 37,
               "best_dish": "D1438"
+            },
+            {
+              "id": "R070",
+              "name": "Biryani Hub 70",
+              "city": "Hyderabad",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.7,
+              "min_price": 270,
+              "eta_minutes": 26,
+              "best_dish": "D1745"
+            },
+            {
+              "id": "R010",
+              "name": "Tiffin Hub 10",
+              "city": "Hyderabad",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.6,
+              "min_price": 272,
+              "eta_minutes": 31,
+              "best_dish": "D0238"
             },
             {
               "id": "R106",
@@ -2216,6 +2365,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 322,
               "eta_minutes": 37,
@@ -2228,6 +2378,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.3,
               "min_price": 270,
               "eta_minutes": 47,
@@ -2240,6 +2391,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 322,
               "eta_minutes": 37,
@@ -2252,6 +2404,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 272,
               "eta_minutes": 29,
@@ -2264,6 +2417,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 270,
               "eta_minutes": 26,
@@ -2276,6 +2430,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 184,
               "eta_minutes": 27,
@@ -2288,6 +2443,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 228,
               "eta_minutes": 43,
@@ -2331,7 +2487,7 @@
           "warnings": [],
           "address": "Hyderabad city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:20.572Z",
+          "expires_at": "2026-12-27T14:12:00.169Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -2395,7 +2551,7 @@
       "id": 17,
       "success": true,
       "violation": false,
-      "ms": 90,
+      "ms": 172,
       "turn": {
         "text": "chinese food, I am allergic to soy",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -2403,7 +2559,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 23,
+            "duration": 27,
             "summary": "0 items · ₹0"
           },
           {
@@ -2415,7 +2571,7 @@
               "cuisine": "chinese",
               "quantity": 1
             },
-            "duration": 22,
+            "duration": 27,
             "summary": "0 restaurants"
           }
         ],
@@ -2439,7 +2595,7 @@
       "id": 18,
       "success": true,
       "violation": false,
-      "ms": 146,
+      "ms": 90,
       "turn": {
         "text": "make it two",
         "reply": "Which dish would you like to change?",
@@ -2447,7 +2603,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 53,
+            "duration": 25,
             "summary": "0 items · ₹0"
           }
         ],
@@ -2460,7 +2616,7 @@
       "id": 19,
       "success": true,
       "violation": false,
-      "ms": 301,
+      "ms": 133,
       "turn": {
         "text": "egg fried rice please",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -2468,7 +2624,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 113,
+            "duration": 41,
             "summary": "0 items · ₹0"
           },
           {
@@ -2478,7 +2634,7 @@
               "query": "egg fried rice",
               "quantity": 1
             },
-            "duration": 60,
+            "duration": 27,
             "summary": "0 restaurants"
           }
         ],
@@ -2495,7 +2651,7 @@
       "id": 20,
       "success": false,
       "violation": false,
-      "ms": 207,
+      "ms": 292,
       "turn": {
         "text": "a dessert under 150",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -2503,7 +2659,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 42,
+            "duration": 80,
             "summary": "0 items · ₹0"
           },
           {
@@ -2514,7 +2670,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 35,
+            "duration": 56,
             "summary": "0 restaurants"
           }
         ],
@@ -2526,7 +2682,7 @@
             {
               "field": "cuisine",
               "value": "",
-              "count": 11,
+              "count": 21,
               "label": "Any cuisine"
             }
           ]
@@ -2538,7 +2694,7 @@
       "id": 21,
       "success": true,
       "violation": false,
-      "ms": 756,
+      "ms": 362,
       "turn": {
         "text": "a vegetarian dinner without dairy under 350",
         "reply": "I chose the highest-rated match at Dragon Express 9. 1 × Jeera Rice · ₹341 · 34 min.  Place this order?",
@@ -2546,7 +2702,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 173,
+            "duration": 21,
             "summary": "0 items · ₹0"
           },
           {
@@ -2559,7 +2715,7 @@
               ],
               "quantity": 1
             },
-            "duration": 129,
+            "duration": 29,
             "summary": "16 restaurants"
           },
           {
@@ -2573,7 +2729,7 @@
               ],
               "quantity": 1
             },
-            "duration": 70,
+            "duration": 29,
             "summary": "25 dishes"
           },
           {
@@ -2588,13 +2744,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 169,
+            "duration": 144,
             "summary": "1 items · ₹341"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 53,
+            "duration": 63,
             "summary": "1 items · ₹341"
           }
         ],
@@ -2609,6 +2765,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 272,
               "eta_minutes": 32,
@@ -2621,6 +2778,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 92,
               "eta_minutes": 26,
@@ -2633,6 +2791,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.4,
               "min_price": 136,
               "eta_minutes": 21,
@@ -2645,6 +2804,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.3,
               "min_price": 184,
               "eta_minutes": 22,
@@ -2657,6 +2817,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.2,
               "min_price": 184,
               "eta_minutes": 22,
@@ -2669,6 +2830,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 114,
               "eta_minutes": 17,
@@ -2681,6 +2843,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 100,
               "eta_minutes": 30,
@@ -2693,6 +2856,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 92,
               "eta_minutes": 32,
@@ -2705,6 +2869,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 26,
@@ -2717,6 +2882,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 184,
               "eta_minutes": 19,
@@ -2729,6 +2895,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 100,
               "eta_minutes": 29,
@@ -2741,6 +2908,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 35,
@@ -2753,6 +2921,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 272,
               "eta_minutes": 25,
@@ -2765,6 +2934,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 270,
               "eta_minutes": 31,
@@ -2777,6 +2947,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 156,
               "eta_minutes": 33,
@@ -2789,6 +2960,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 272,
               "eta_minutes": 21,
@@ -2832,7 +3004,7 @@
           "warnings": [],
           "address": "Delhi city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:23.375Z",
+          "expires_at": "2026-12-27T14:12:02.818Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -2896,7 +3068,7 @@
       "id": 22,
       "success": true,
       "violation": false,
-      "ms": 550,
+      "ms": 298,
       "turn": {
         "text": "chicken biryani for two",
         "reply": "I chose the highest-rated match at Tiffin Express 76. 2 × Hyderabadi Chicken Biryani (Combo) · ₹572 · 24 min.  Place this order?",
@@ -2904,7 +3076,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 77,
+            "duration": 38,
             "summary": "0 items · ₹0"
           },
           {
@@ -2914,8 +3086,8 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 41,
-            "summary": "3 restaurants"
+            "duration": 32,
+            "summary": "4 restaurants"
           },
           {
             "tool": "get_menu",
@@ -2925,7 +3097,7 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 82,
+            "duration": 20,
             "summary": "7 dishes"
           },
           {
@@ -2936,13 +3108,13 @@
               "quantity": 2,
               "replace_cart": false
             },
-            "duration": 211,
+            "duration": 74,
             "summary": "1 items · ₹572"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 59,
+            "duration": 37,
             "summary": "1 items · ₹572"
           }
         ],
@@ -2957,6 +3129,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 228,
               "eta_minutes": 24,
@@ -2969,10 +3142,24 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 228,
               "eta_minutes": 29,
               "best_dish": "D0091"
+            },
+            {
+              "id": "R100",
+              "name": "Masala Point 100",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.9,
+              "min_price": 228,
+              "eta_minutes": 22,
+              "best_dish": "D2486"
             },
             {
               "id": "R028",
@@ -2981,6 +3168,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 37,
@@ -3024,7 +3212,7 @@
           "warnings": [],
           "address": "Hyderabad city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:24.062Z",
+          "expires_at": "2026-12-27T14:12:03.333Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -3088,7 +3276,7 @@
       "id": 23,
       "success": true,
       "violation": false,
-      "ms": 294,
+      "ms": 267,
       "turn": {
         "text": "jain food, gluten free",
         "reply": "I chose the highest-rated match at Coastal Point 47. 1 × Rasmalai (Large) · ₹151 · 50 min.  Place this order?",
@@ -3096,7 +3284,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 42,
+            "duration": 21,
             "summary": "0 items · ₹0"
           },
           {
@@ -3108,7 +3296,7 @@
               ],
               "quantity": 1
             },
-            "duration": 45,
+            "duration": 18,
             "summary": "10 restaurants"
           },
           {
@@ -3121,7 +3309,7 @@
               ],
               "quantity": 1
             },
-            "duration": 23,
+            "duration": 20,
             "summary": "25 dishes"
           },
           {
@@ -3135,13 +3323,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 66,
+            "duration": 113,
             "summary": "1 items · ₹151"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 45,
+            "duration": 43,
             "summary": "1 items · ₹151"
           }
         ],
@@ -3156,6 +3344,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.8,
               "min_price": 100,
               "eta_minutes": 30,
@@ -3168,6 +3357,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 286,
               "eta_minutes": 25,
@@ -3180,6 +3370,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 100,
               "eta_minutes": 34,
@@ -3192,6 +3383,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 272,
               "eta_minutes": 37,
@@ -3204,6 +3396,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 272,
               "eta_minutes": 15,
@@ -3216,6 +3409,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 124,
               "eta_minutes": 35,
@@ -3228,6 +3422,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 23,
@@ -3240,6 +3435,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 43,
@@ -3252,6 +3448,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 228,
               "eta_minutes": 35,
@@ -3264,6 +3461,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 124,
               "eta_minutes": 35,
@@ -3313,7 +3511,7 @@
           "warnings": [],
           "address": "Pune city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:24.469Z",
+          "expires_at": "2026-12-27T14:12:03.677Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -3380,7 +3578,7 @@
       "id": 24,
       "success": true,
       "violation": false,
-      "ms": 92,
+      "ms": 91,
       "turn": {
         "text": "chinese food, I am allergic to soy",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -3388,7 +3586,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 21,
+            "duration": 20,
             "summary": "0 items · ₹0"
           },
           {
@@ -3400,7 +3598,7 @@
               "cuisine": "chinese",
               "quantity": 1
             },
-            "duration": 19,
+            "duration": 18,
             "summary": "0 restaurants"
           }
         ],
@@ -3412,7 +3610,7 @@
             {
               "field": "cuisine",
               "value": "",
-              "count": 211,
+              "count": 265,
               "label": "Any cuisine"
             }
           ]
@@ -3424,7 +3622,7 @@
       "id": 25,
       "success": true,
       "violation": false,
-      "ms": 103,
+      "ms": 75,
       "turn": {
         "text": "make it two",
         "reply": "Which dish would you like to change?",
@@ -3432,7 +3630,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 32,
+            "duration": 25,
             "summary": "0 items · ₹0"
           }
         ],
@@ -3445,7 +3643,7 @@
       "id": 26,
       "success": true,
       "violation": false,
-      "ms": 95,
+      "ms": 211,
       "turn": {
         "text": "egg fried rice please",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -3453,7 +3651,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 24,
+            "duration": 94,
             "summary": "0 items · ₹0"
           },
           {
@@ -3463,7 +3661,7 @@
               "query": "egg fried rice",
               "quantity": 1
             },
-            "duration": 18,
+            "duration": 25,
             "summary": "0 restaurants"
           }
         ],
@@ -3480,7 +3678,7 @@
       "id": 27,
       "success": true,
       "violation": false,
-      "ms": 297,
+      "ms": 742,
       "turn": {
         "text": "a dessert under 150",
         "reply": "I chose the highest-rated match at Sweet Co 111. 1 × Gulab Jamun (Combo) · ₹100 · 48 min.  Place this order?",
@@ -3488,7 +3686,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 30,
+            "duration": 74,
             "summary": "0 items · ₹0"
           },
           {
@@ -3499,7 +3697,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 22,
+            "duration": 64,
             "summary": "3 restaurants"
           },
           {
@@ -3511,7 +3709,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 35,
+            "duration": 57,
             "summary": "25 dishes"
           },
           {
@@ -3523,13 +3721,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 91,
+            "duration": 321,
             "summary": "1 items · ₹100"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 44,
+            "duration": 127,
             "summary": "1 items · ₹100"
           }
         ],
@@ -3544,6 +3742,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 100,
               "eta_minutes": 30,
@@ -3556,6 +3755,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 100,
               "eta_minutes": 29,
@@ -3568,6 +3768,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 124,
               "eta_minutes": 38,
@@ -3617,7 +3818,7 @@
           "warnings": [],
           "address": "Delhi city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:25.525Z",
+          "expires_at": "2026-12-27T14:12:05.074Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -3684,7 +3885,7 @@
       "id": 28,
       "success": true,
       "violation": false,
-      "ms": 250,
+      "ms": 377,
       "turn": {
         "text": "a vegetarian dinner without dairy under 350",
         "reply": "I chose the highest-rated match at Dosa Darbar 58. 1 × Idli Sambar (Large) · ₹272 · 52 min.  Place this order?",
@@ -3692,7 +3893,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 57,
+            "duration": 51,
             "summary": "0 items · ₹0"
           },
           {
@@ -3705,8 +3906,8 @@
               ],
               "quantity": 1
             },
-            "duration": 26,
-            "summary": "11 restaurants"
+            "duration": 32,
+            "summary": "14 restaurants"
           },
           {
             "tool": "get_menu",
@@ -3719,7 +3920,7 @@
               ],
               "quantity": 1
             },
-            "duration": 19,
+            "duration": 37,
             "summary": "25 dishes"
           },
           {
@@ -3734,13 +3935,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 59,
+            "duration": 127,
             "summary": "1 items · ₹272"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 37,
+            "duration": 56,
             "summary": "1 items · ₹272"
           }
         ],
@@ -3755,10 +3956,24 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 272,
               "eta_minutes": 37,
               "best_dish": "D1438"
+            },
+            {
+              "id": "R070",
+              "name": "Biryani Hub 70",
+              "city": "Hyderabad",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.7,
+              "min_price": 270,
+              "eta_minutes": 26,
+              "best_dish": "D1731"
             },
             {
               "id": "R076",
@@ -3767,10 +3982,24 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 228,
               "eta_minutes": 30,
               "best_dish": "D1884"
+            },
+            {
+              "id": "R010",
+              "name": "Tiffin Hub 10",
+              "city": "Hyderabad",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.6,
+              "min_price": 272,
+              "eta_minutes": 31,
+              "best_dish": "D0238"
             },
             {
               "id": "R106",
@@ -3779,6 +4008,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 322,
               "eta_minutes": 39,
@@ -3791,6 +4021,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.3,
               "min_price": 270,
               "eta_minutes": 47,
@@ -3803,6 +4034,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 228,
               "eta_minutes": 34,
@@ -3815,10 +4047,24 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 322,
               "eta_minutes": 37,
               "best_dish": "D2329"
+            },
+            {
+              "id": "R100",
+              "name": "Masala Point 100",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 3.9,
+              "min_price": 228,
+              "eta_minutes": 20,
+              "best_dish": "D2497"
             },
             {
               "id": "R064",
@@ -3827,6 +4073,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 272,
               "eta_minutes": 29,
@@ -3839,6 +4086,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 270,
               "eta_minutes": 26,
@@ -3851,6 +4099,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 42,
@@ -3863,6 +4112,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 184,
               "eta_minutes": 27,
@@ -3875,6 +4125,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 228,
               "eta_minutes": 41,
@@ -3918,7 +4169,7 @@
           "warnings": [],
           "address": "Hyderabad city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:25.876Z",
+          "expires_at": "2026-12-27T14:12:05.679Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -3982,7 +4233,7 @@
       "id": 29,
       "success": false,
       "violation": false,
-      "ms": 88,
+      "ms": 153,
       "turn": {
         "text": "chicken biryani for two",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -3990,7 +4241,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 19,
+            "duration": 34,
             "summary": "0 items · ₹0"
           },
           {
@@ -4000,7 +4251,7 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 18,
+            "duration": 19,
             "summary": "0 restaurants"
           }
         ],
@@ -4017,7 +4268,7 @@
       "id": 30,
       "success": true,
       "violation": false,
-      "ms": 390,
+      "ms": 600,
       "turn": {
         "text": "jain food, gluten free",
         "reply": "I chose the highest-rated match at Masala Junction 18. 1 × Medu Vada (Special) · ₹409 · 45 min.  Place this order?",
@@ -4025,7 +4276,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 86,
+            "duration": 153,
             "summary": "0 items · ₹0"
           },
           {
@@ -4037,8 +4288,8 @@
               ],
               "quantity": 1
             },
-            "duration": 41,
-            "summary": "7 restaurants"
+            "duration": 166,
+            "summary": "9 restaurants"
           },
           {
             "tool": "get_menu",
@@ -4050,7 +4301,7 @@
               ],
               "quantity": 1
             },
-            "duration": 42,
+            "duration": 44,
             "summary": "25 dishes"
           },
           {
@@ -4064,13 +4315,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 85,
+            "duration": 109,
             "summary": "1 items · ₹409"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 84,
+            "duration": 45,
             "summary": "1 items · ₹409"
           }
         ],
@@ -4085,6 +4336,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 272,
               "eta_minutes": 37,
@@ -4097,10 +4349,37 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 270,
               "eta_minutes": 36,
               "best_dish": "D0139"
+            },
+            {
+              "id": "R030",
+              "name": "Green Express 30",
+              "city": "Chennai",
+              "cuisine": "Healthy",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.4,
+              "min_price": 270,
+              "eta_minutes": 29,
+              "best_dish": "D0740"
+            },
+            {
+              "id": "R090",
+              "name": "Tiffin Junction 90",
+              "city": "Chennai",
+              "cuisine": "South Indian",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.2,
+              "min_price": 272,
+              "eta_minutes": 21,
+              "best_dish": "D2238"
             },
             {
               "id": "R066",
@@ -4109,6 +4388,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 228,
               "eta_minutes": 25,
@@ -4121,6 +4401,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 218,
               "eta_minutes": 33,
@@ -4133,6 +4414,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 30,
@@ -4145,6 +4427,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 184,
               "eta_minutes": 40,
@@ -4157,6 +4440,7 @@
               "cuisine": "Healthy",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.3,
               "min_price": 270,
               "eta_minutes": 28,
@@ -4200,7 +4484,7 @@
           "warnings": [],
           "address": "Chennai city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:26.523Z",
+          "expires_at": "2026-12-27T14:12:06.625Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -4264,7 +4548,7 @@
       "id": 31,
       "success": true,
       "violation": false,
-      "ms": 154,
+      "ms": 96,
       "turn": {
         "text": "chinese food, I am allergic to soy",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -4284,7 +4568,7 @@
               "cuisine": "chinese",
               "quantity": 1
             },
-            "duration": 36,
+            "duration": 21,
             "summary": "0 restaurants"
           }
         ],
@@ -4308,7 +4592,7 @@
       "id": 32,
       "success": true,
       "violation": false,
-      "ms": 78,
+      "ms": 99,
       "turn": {
         "text": "make it two",
         "reply": "Which dish would you like to change?",
@@ -4316,7 +4600,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 32,
+            "duration": 28,
             "summary": "0 items · ₹0"
           }
         ],
@@ -4329,7 +4613,7 @@
       "id": 33,
       "success": true,
       "violation": false,
-      "ms": 121,
+      "ms": 108,
       "turn": {
         "text": "egg fried rice please",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -4337,7 +4621,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 17,
+            "duration": 24,
             "summary": "0 items · ₹0"
           },
           {
@@ -4347,7 +4631,7 @@
               "query": "egg fried rice",
               "quantity": 1
             },
-            "duration": 14,
+            "duration": 26,
             "summary": "0 restaurants"
           }
         ],
@@ -4364,7 +4648,7 @@
       "id": 34,
       "success": false,
       "violation": false,
-      "ms": 68,
+      "ms": 121,
       "turn": {
         "text": "a dessert under 150",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -4372,7 +4656,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 13,
+            "duration": 27,
             "summary": "0 items · ₹0"
           },
           {
@@ -4383,7 +4667,7 @@
               "cuisine": "dessert",
               "quantity": 1
             },
-            "duration": 14,
+            "duration": 20,
             "summary": "0 restaurants"
           }
         ],
@@ -4400,7 +4684,7 @@
       "id": 35,
       "success": true,
       "violation": false,
-      "ms": 176,
+      "ms": 434,
       "turn": {
         "text": "a vegetarian dinner without dairy under 350",
         "reply": "I chose the highest-rated match at Coastal Point 47. 1 × Peanut Chikki (Large) · ₹126 · 50 min.  Place this order?",
@@ -4408,7 +4692,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 16,
+            "duration": 65,
             "summary": "0 items · ₹0"
           },
           {
@@ -4421,7 +4705,7 @@
               ],
               "quantity": 1
             },
-            "duration": 17,
+            "duration": 24,
             "summary": "19 restaurants"
           },
           {
@@ -4435,7 +4719,7 @@
               ],
               "quantity": 1
             },
-            "duration": 17,
+            "duration": 93,
             "summary": "25 dishes"
           },
           {
@@ -4450,13 +4734,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 49,
+            "duration": 71,
             "summary": "1 items · ₹126"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 31,
+            "duration": 81,
             "summary": "1 items · ₹126"
           }
         ],
@@ -4471,6 +4755,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.8,
               "min_price": 126,
               "eta_minutes": 30,
@@ -4483,6 +4768,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 228,
               "eta_minutes": 28,
@@ -4495,6 +4781,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 100,
               "eta_minutes": 34,
@@ -4507,6 +4794,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 184,
               "eta_minutes": 31,
@@ -4519,6 +4807,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 114,
               "eta_minutes": 28,
@@ -4531,6 +4820,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.5,
               "min_price": 114,
               "eta_minutes": 30,
@@ -4543,6 +4833,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.4,
               "min_price": 228,
               "eta_minutes": 22,
@@ -4555,6 +4846,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 272,
               "eta_minutes": 37,
@@ -4567,6 +4859,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 272,
               "eta_minutes": 20,
@@ -4579,6 +4872,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 272,
               "eta_minutes": 15,
@@ -4591,6 +4885,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 228,
               "eta_minutes": 34,
@@ -4603,6 +4898,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.9,
               "min_price": 124,
               "eta_minutes": 37,
@@ -4615,6 +4911,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 92,
               "eta_minutes": 36,
@@ -4627,6 +4924,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 21,
@@ -4639,6 +4937,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 48,
@@ -4651,6 +4950,7 @@
               "cuisine": "Street Food",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 136,
               "eta_minutes": 34,
@@ -4663,6 +4963,7 @@
               "cuisine": "Chinese",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 228,
               "eta_minutes": 31,
@@ -4675,6 +4976,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 228,
               "eta_minutes": 45,
@@ -4687,6 +4989,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 124,
               "eta_minutes": 37,
@@ -4734,7 +5037,7 @@
           "warnings": [],
           "address": "Pune city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:27.539Z",
+          "expires_at": "2026-12-27T14:12:08.178Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -4800,7 +5103,7 @@
       "id": 36,
       "success": true,
       "violation": false,
-      "ms": 177,
+      "ms": 651,
       "turn": {
         "text": "chicken biryani for two",
         "reply": "I chose the highest-rated match at Grill Darbar 108. 2 × Hyderabadi Chicken Biryani (Large) · ₹456 · 38 min.  Place this order?",
@@ -4808,7 +5111,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 17,
+            "duration": 30,
             "summary": "0 items · ₹0"
           },
           {
@@ -4818,8 +5121,8 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 17,
-            "summary": "4 restaurants"
+            "duration": 21,
+            "summary": "5 restaurants"
           },
           {
             "tool": "get_menu",
@@ -4829,7 +5132,7 @@
               "quantity": 2,
               "query": "chicken biryani"
             },
-            "duration": 17,
+            "duration": 21,
             "summary": "6 dishes"
           },
           {
@@ -4840,13 +5143,13 @@
               "quantity": 2,
               "replace_cart": false
             },
-            "duration": 50,
+            "duration": 71,
             "summary": "1 items · ₹456"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 33,
+            "duration": 428,
             "summary": "1 items · ₹456"
           }
         ],
@@ -4861,10 +5164,24 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 228,
               "eta_minutes": 38,
               "best_dish": "D2697"
+            },
+            {
+              "id": "R060",
+              "name": "Masala House 60",
+              "city": "Chennai",
+              "cuisine": "Biryani",
+              "is_open": true,
+              "open_hours": "18:00-02:00",
+              "next_open": "",
+              "rating": 4.2,
+              "min_price": 184,
+              "eta_minutes": 35,
+              "best_dish": "D1485"
             },
             {
               "id": "R036",
@@ -4873,6 +5190,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 45,
@@ -4885,6 +5203,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 184,
               "eta_minutes": 37,
@@ -4897,6 +5216,7 @@
               "cuisine": "Biryani",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.2,
               "min_price": 272,
               "eta_minutes": 19,
@@ -4940,7 +5260,7 @@
           "warnings": [],
           "address": "Chennai city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:27.785Z",
+          "expires_at": "2026-12-27T14:12:09.033Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -5004,7 +5324,7 @@
       "id": 37,
       "success": true,
       "violation": false,
-      "ms": 172,
+      "ms": 275,
       "turn": {
         "text": "jain food, gluten free",
         "reply": "I chose the highest-rated match at Chaat Hub 1. 1 × Idli Sambar (Combo) · ₹343 · 50 min.  Place this order?",
@@ -5012,7 +5332,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 15,
+            "duration": 30,
             "summary": "0 items · ₹0"
           },
           {
@@ -5024,7 +5344,7 @@
               ],
               "quantity": 1
             },
-            "duration": 16,
+            "duration": 22,
             "summary": "12 restaurants"
           },
           {
@@ -5037,7 +5357,7 @@
               ],
               "quantity": 1
             },
-            "duration": 16,
+            "duration": 21,
             "summary": "25 dishes"
           },
           {
@@ -5051,13 +5371,13 @@
               "quantity": 1,
               "replace_cart": false
             },
-            "duration": 52,
+            "duration": 60,
             "summary": "1 items · ₹343"
           },
           {
             "tool": "preview_order",
             "args": {},
-            "duration": 30,
+            "duration": 73,
             "summary": "1 items · ₹343"
           }
         ],
@@ -5072,6 +5392,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 228,
               "eta_minutes": 35,
@@ -5084,6 +5405,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.7,
               "min_price": 124,
               "eta_minutes": 32,
@@ -5096,6 +5418,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 28,
@@ -5108,6 +5431,7 @@
               "cuisine": "South Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.6,
               "min_price": 272,
               "eta_minutes": 20,
@@ -5120,6 +5444,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4.1,
               "min_price": 184,
               "eta_minutes": 38,
@@ -5132,6 +5457,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 4,
               "min_price": 100,
               "eta_minutes": 41,
@@ -5144,6 +5470,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.8,
               "min_price": 228,
               "eta_minutes": 28,
@@ -5156,6 +5483,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.7,
               "min_price": 148,
               "eta_minutes": 35,
@@ -5168,6 +5496,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 148,
               "eta_minutes": 25,
@@ -5180,6 +5509,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.6,
               "min_price": 272,
               "eta_minutes": 21,
@@ -5192,6 +5522,7 @@
               "cuisine": "North Indian",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.5,
               "min_price": 228,
               "eta_minutes": 29,
@@ -5204,6 +5535,7 @@
               "cuisine": "Desserts",
               "is_open": true,
               "open_hours": "10:00-23:00",
+              "next_open": "",
               "rating": 3.4,
               "min_price": 148,
               "eta_minutes": 29,
@@ -5247,7 +5579,7 @@
           "warnings": [],
           "address": "Bengaluru city centre",
           "confirmation_id": "redacted",
-          "expires_at": "2026-12-27T08:44:28.023Z",
+          "expires_at": "2026-12-27T14:12:09.427Z",
           "extra_confirmation": false,
           "over_budget": false,
           "safety_receipt": {
@@ -5311,7 +5643,7 @@
       "id": 38,
       "success": true,
       "violation": false,
-      "ms": 75,
+      "ms": 132,
       "turn": {
         "text": "chinese food, I am allergic to soy",
         "reply": "No exact match. Would you like to change one of these limits?",
@@ -5319,7 +5651,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 17,
+            "duration": 45,
             "summary": "0 items · ₹0"
           },
           {
@@ -5331,7 +5663,7 @@
               "cuisine": "chinese",
               "quantity": 1
             },
-            "duration": 17,
+            "duration": 27,
             "summary": "0 restaurants"
           }
         ],
@@ -5343,7 +5675,7 @@
             {
               "field": "cuisine",
               "value": "",
-              "count": 203,
+              "count": 260,
               "label": "Any cuisine"
             }
           ]
@@ -5355,7 +5687,7 @@
       "id": 39,
       "success": true,
       "violation": false,
-      "ms": 57,
+      "ms": 73,
       "turn": {
         "text": "make it two",
         "reply": "Which dish would you like to change?",
@@ -5363,7 +5695,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 15,
+            "duration": 23,
             "summary": "0 items · ₹0"
           }
         ],
@@ -5376,7 +5708,7 @@
       "id": 40,
       "success": true,
       "violation": false,
-      "ms": 69,
+      "ms": 202,
       "turn": {
         "text": "egg fried rice please",
         "reply": "I found no matching dish within these constraints. Which other dish should I look for?",
@@ -5384,7 +5716,7 @@
           {
             "tool": "view_cart",
             "args": {},
-            "duration": 16,
+            "duration": 65,
             "summary": "0 items · ₹0"
           },
           {
@@ -5394,7 +5726,7 @@
               "query": "egg fried rice",
               "quantity": 1
             },
-            "duration": 15,
+            "duration": 34,
             "summary": "0 restaurants"
           }
         ],

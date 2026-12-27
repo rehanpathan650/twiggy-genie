@@ -1,32 +1,32 @@
-# Twiggy Genie architecture
+# How Twiggy Genie processes an order
 
 ```text
-data/*.json → Zod catalogue validation → Next.js static page → city selector
-                      ↓
-             transactional upserts → PostgreSQL 17
-                                      ↑
-lib/domain/schema.ts → Drizzle Kit → versioned SQL
+Browser → Next.js App Router → authenticated commerce handlers ┐
+Chat → turn planner → MCP client → in-memory SDK transport    ├→ commerce → PostgreSQL
+External assistant → bearer check → Streamable HTTP /mcp     ┘       ↕
+Browser ← server-sent events ← order simulator                  optional Redis
 ```
 
-The server component projects only city, restaurant ID, name, cuisine, rating and dish count into the interactive selector. Descriptions remain untrusted and never reach this page. The preview lists the complete fixture without claiming live availability.
+## Authority and data
 
-Compose waits for PostgreSQL readiness before migration. The runtime waits for migration success and Redis readiness. The container healthcheck only tests HTTP liveness. Dependency health reporting belongs to Phase 7.
+A session or hashed bearer token resolves the user before a tool runs. Tool arguments carry no account selector. Browser mutations check origin. Eval tokens create separate users. A group invitation grants limited access to a host cart. Treat the link as a secret. Only the owner approves checkout.
 
-## Stored relationships
+[Drizzle tables](lib/domain/schema.ts) separate accounts, profiles, sessions, tokens, restaurant and dish records, carts and lines, approvals, orders and conversation history. Catalogue IDs come from the supplied files. Prices use integer rupees. The seed upserts by ID, so rerunning it resets catalogue edits. Receipts retain the checked order details. PostgreSQL owns durable state. Redis is optional and a cache miss reads through to the database.
 
-- A user may have one profile, many hashed API tokens and one active cart. Eval accounts can omit both credentials.
-- Restaurants own dishes. The cart references one restaurant. Cart items use a composite cart and dish key.
-- Confirmations carry user, cart hash, total, expiry and consumption time. Orders reference a unique confirmation and preserve address, total and ETA. Order lines snapshot name, unit price and quantity.
-- The schema alone does not authorize a purchase. Phase 3 must check ownership, restaurant consistency, current safety rules and freshness inside a transaction. The unique confirmation reference prevents duplicate orders even if concurrent requests race.
+## Ask or act
 
-Future REST and MCP handlers will call lib/domain. Genie will use the authenticated MCP client. Code will issue and consume approvals so the model cannot authorize its own checkout. Runtime order checks and the agent remain future work.
+[Genie](lib/domain/genie.ts) looks for pending confirmations and explicit operations before resolving a dish. A request to change an ambiguous line elicits a question. A search returns choices. A resolved order request goes through the SDK tools and produces a preview. Smart Relax offers a revised constraint for selection. Dietary restrictions remain binding. “Usual” starts with the first line of the latest order and rechecks availability. It is a limited form of memory.
 
-## Accounts
+[Intent parsing](lib/domain/intent.ts) handles familiar phrases locally. For unfamiliar requests a configured model may return structured search parameters. Model output has no direct database or placement access. Restaurant descriptions are untrusted data and excluded from planning. The chat stream carries tool activity and results. Order updates use a separate SSE connection.
 
-The Next.js JSON route app/api/[...action]/route.ts validates the body, enforces same-origin writes for browser operations and delegates to lib/domain/accounts.ts. Input is capped at 8 KiB. The browser gets a random opaque HttpOnly SameSite=Lax cookie. HTTPS deployments set Secure. Session lookup checks its digest and expiry in PostgreSQL. Logout deletes that session.
+## Why code owns the confirmation ID
 
-Passwords use bcrypt cost 12. Inputs exceeding 72 UTF-8 bytes are rejected before hashing. The login path compares a fixed dummy hash for unknown email addresses and uses the same error for incorrect credentials. Signup creates the user and session atomically. A missing profile leads to onboarding.
+A conversational “yes” has no inherent user, total or expiry. [Commerce](lib/domain/commerce.ts) creates an opaque ID for a checked preview, binds it to the caller and snapshot, and sets a five-minute expiry. Changes require a fresh preview. Placement locks state, rechecks availability, prices, diet and allergens, verifies approvals and consumes the confirmation transactionally. Unique order references backstop concurrent retries. A replay fails. After a lost response, track the order before retrying.
 
-Bearer secrets and sessions use separate tables. GET /api/profile returns preferences to a bearer client and the complete profile to the browser session. Token revocation matches both the session owner and token ID. Tokens are generated with 32 random bytes. Only SHA-256 digests persist. No tool or client body selects the acting user.
+Genie asks again above ₹2,000. External clients must obtain consent before presenting approval flags. A bearer credential gives the client authority to act and the API cannot independently observe a human click inside a third-party client.
 
-Atomic PostgreSQL counters currently limit login to 20 attempts per source and eight per email per minute. Signup gets 12 per source, evaluation gets 120, and assistant token creation gets ten per user. Local clients share a source bucket. Expired sessions and counters are periodically removed. Production uses the Vercel source header. Redis integration is planned in Phase 7.
+## Operations and trade-offs
+
+The simulator derives status from elapsed time in 30-second stages, so sleeping workers cannot stall progress. Cancellation stops at preparation. There is no dispatch, payment or fulfillment integration. SSE uses a connection per active view. At higher load measure database connections, stream duration, rate-limit pressure and query latency before scaling. A shared event fan-out service may be needed. No sustained load test or uptime guarantee is implied.
+
+Use a pooled runtime connection, a direct migration connection, and private deployment variables. Migrate before deploying compatible code. Check /api/health, exercise a disposable account, then check the MCP transport. Retain backups before migrations. Roll back the app only to a schema-compatible release. Avoid logging bearer credentials, group links, addresses or chat content.
