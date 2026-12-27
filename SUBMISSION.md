@@ -21,7 +21,7 @@ Paths are relative to the repository root. “Live SDK” means the official Typ
 | M5 Guardrails | lib/domain/rules.ts, commerce.ts | tests/rules.test.ts, tests/commerce.test.ts | Live SDK checked veg and peanut exclusion. Concurrency and replay checked locally |
 | M6 Evaluation | scripts/eval.ts | reports/eval.json | 35/40 local. Live batch incomplete |
 | G1 Streaming and trace | app/api/chat/route.ts, app/genie/chat.tsx | e2e/order.spec.ts | Try opening the trace after sending a request. Structured events, no guaranteed model token stream |
-| G2 Memory | lib/domain/genie.ts | Manual | Try My usual after placement. First line of latest order only |
+| G2 Memory | lib/domain/genie.ts | Manual | Try My usual after placement. Recency-weighted dish from eligible past orders |
 | G3 Tracking | app/api/commerce/[operation]/route.ts, app/genie/chat.tsx | e2e/order.spec.ts | Try keeping chat open through the first status transition. SDK polling passed separately |
 | Voice | app/genie/chat.tsx | Manual | Try Dictate and Read replies aloud. Requires browser support and microphone permission |
 | Hinglish | lib/domain/intent.ts | tests/agent.test.ts | Try “mujhe peanut se allergy hai”. Limited phrase coverage |

@@ -72,11 +72,30 @@ export function AuthForm({ signup, next }: { signup: boolean; next: string }) {
               {show ? <EyeOff /> : <Eye />}
             </button>
           </div>
-          {signup && <small>Use at least 8 characters.</small>}
+          {signup ? (
+            <small>
+              Use at least 8 characters. Verify your email from Profile.
+            </small>
+          ) : (
+            <Link
+              className="textLink inline-flex items-center min-h-11"
+              href="/access?purpose=reset"
+            >
+              Forgot password?
+            </Link>
+          )}
         </div>
         {error && <p role="alert">{error}</p>}
         <Button disabled={busy}>{busy ? "Please wait…" : action}</Button>
       </form>
+      {!signup && (
+        <Link
+          className="btn outlineBtn"
+          href={"/access?next=" + encodeURIComponent(next)}
+        >
+          Email a code or magic link
+        </Link>
+      )}
       <div className="small">
         {signup ? "Already have an account?" : "New to Twiggy?"}{" "}
         <Link

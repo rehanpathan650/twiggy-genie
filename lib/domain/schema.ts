@@ -243,3 +243,36 @@ export const groups = pgTable("groups", {
   userId: owner().unique(),
   expiresAt: expires(),
 });
+
+export const customerData = pgTable("customer_data", {
+  userId: owner().primaryKey(),
+  verifiedAt: timestamp("verified_at", { withTimezone: true }),
+  favourites: text().array().notNull().default([]),
+  recent: text().array().notNull().default([]),
+  addresses: jsonb()
+    .$type<
+      {
+        label: string;
+        address: string;
+        city: string;
+        lat: number;
+        lng: number;
+      }[]
+    >()
+    .notNull()
+    .default([]),
+});
+export const challenges = pgTable("login_challenges", {
+  userId: owner().primaryKey(),
+  purpose: text().notNull(),
+  linkHash: text("link_hash").unique().notNull(),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer().default(0).notNull(),
+  expiresAt: expires(),
+});
+export const adminLog = pgTable("admin_log", {
+  id: id(),
+  userId: owner(),
+  action: text().notNull(),
+  createdAt: created(),
+});

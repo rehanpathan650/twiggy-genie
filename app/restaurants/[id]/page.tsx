@@ -7,6 +7,7 @@ import { discover } from "../../../lib/domain/discovery";
 import { restaurants } from "../../../lib/domain/schema";
 import { db } from "../../../lib/domain/accounts";
 import { eq } from "drizzle-orm";
+import { settings } from "../../../lib/domain/personal";
 import Menu from "./menu";
 export const metadata = { title: "Restaurant menu" };
 export default async function Page({
@@ -38,5 +39,11 @@ export default async function Page({
       id,
     ),
   );
-  return <Menu menu={menu} signed={!!profile} />;
+  return (
+    <Menu
+      saved={uid ? (await settings(uid)).favourites : []}
+      menu={menu}
+      signed={!!profile}
+    />
+  );
 }

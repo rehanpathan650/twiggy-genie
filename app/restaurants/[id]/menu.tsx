@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Cart, useCart } from "../../shop";
 import { Button } from "../../ui";
 import type { Result } from "../../../lib/domain/rules";
-type Props = { menu: Result<"get_menu">; signed: boolean };
+import { HeartButton, Visit } from "../../personal";
+type Props = { saved: string[]; menu: Result<"get_menu">; signed: boolean };
 export default function Menu(props: Props) {
   return props.signed ? <WithCart {...props} /> : <MenuBody {...props} />;
 }
@@ -14,6 +15,8 @@ function WithCart(props: Props) {
 }
 function MenuBody({
   menu: m,
+  saved,
+  signed,
   basket,
 }: Props & { basket?: ReturnType<typeof useCart> }) {
   const [filter, choose] = useState("All");
@@ -31,7 +34,19 @@ function MenuBody({
         ← Restaurants
       </Link>
       <section className="card tint stack">
-        <h1>{m.name}</h1>
+        <div className="between">
+          <h1>{m.name}</h1>
+          {signed && (
+            <>
+              <Visit id={m.restaurant_id} />
+              <HeartButton
+                id={m.restaurant_id}
+                name={m.name}
+                saved={saved.includes(m.restaurant_id)}
+              />
+            </>
+          )}
+        </div>
         <p>
           {m.cuisine} · ★ {m.rating} · {m.is_open ? "Open" : "Closed"} ·{" "}
           {m.open_hours} IST
@@ -58,13 +73,22 @@ function MenuBody({
               basket?.cart?.items.find((i) => i.dish_id === d.id)?.quantity ??
               0;
             return (
-              <article key={d.id} className="between dish">
+              <article id={d.id} key={d.id} className="between dish">
                 <div className="stack gap-2">
                   <small className="row">
                     <span className={"vegMark " + d.veg_type} />
                     {d.veg_type} · Spice {d.spice_level}/5
                   </small>
-                  <h3>{d.name}</h3>
+                  <div className="row">
+                    <h3>{d.name}</h3>
+                    {signed && (
+                      <HeartButton
+                        id={d.id}
+                        name={d.name}
+                        saved={saved.includes(d.id)}
+                      />
+                    )}
+                  </div>
                   <p className="small">
                     ₹{d.price} · {d.prep_minutes} min prep · {d.eta_minutes} min
                     total

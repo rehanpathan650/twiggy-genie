@@ -308,16 +308,14 @@ async function run(
           .insert(carts)
           .values({ userId: uid, restaurantId: o.restaurantId })
           .returning();
-        await tx
-          .insert(cartItems)
-          .values(
-            lines.map((l) => ({
-              cartId: cart.id,
-              dishId: l.dishId,
-              quantity: l.quantity,
-              members: l.members,
-            })),
-          );
+        await tx.insert(cartItems).values(
+          lines.map((l) => ({
+            cartId: cart.id,
+            dishId: l.dishId,
+            quantity: l.quantity,
+            members: l.members,
+          })),
+        );
         await invalidate(tx, uid);
         return (await snapshot(tx, p, true)).summary;
       }
@@ -502,19 +500,17 @@ async function run(
       .from(cartItems)
       .innerJoin(carts, eq(cartItems.cartId, carts.id))
       .where(eq(carts.userId, uid));
-    await tx
-      .insert(orderItems)
-      .values(
-        summary.items.map((i) => ({
-          orderId: order.id,
-          dishId: i.dish_id,
-          name: i.name,
-          unitPrice: i.price,
-          quantity: i.quantity,
-          members: lines.find((x) => x.cart_items.dishId === i.dish_id)
-            ?.cart_items.members,
-        })),
-      );
+    await tx.insert(orderItems).values(
+      summary.items.map((i) => ({
+        orderId: order.id,
+        dishId: i.dish_id,
+        name: i.name,
+        unitPrice: i.price,
+        quantity: i.quantity,
+        members: lines.find((x) => x.cart_items.dishId === i.dish_id)
+          ?.cart_items.members,
+      })),
+    );
     await tx.delete(carts).where(eq(carts.userId, uid));
     await tx.delete(groups).where(eq(groups.userId, uid));
     return details(tx, order);

@@ -228,6 +228,7 @@ input[type="checkbox"] {
   overflow: hidden;
 }
 .cuisine:after {
+  pointer-events: none;
   content: "";
   position: absolute;
   right: 12%;
@@ -569,5 +570,85 @@ input[type="checkbox"] {
   }
   .intro {
     padding: 16px;
+  }
+}
+.forYou {
+  gap: 36px;
+  overflow-wrap: anywhere;
+}
+.welcomePanel {
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 93% 25%,
+      transparent 12%,
+      var(--line) 12.2%,
+      transparent 12.5%,
+      transparent 16%,
+      var(--line) 16.2%,
+      transparent 16.5%
+    ),
+    var(--mint);
+}
+.welcomePanel h1 {
+  font-size: clamp(24px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.welcomePanel form {
+  max-width: 680px;
+}
+.welcomePanel .chip,
+.saveHeart {
+  background: var(--bg);
+  color: var(--green);
+}
+.saveHeart {
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.saveHeart[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--on);
+}
+.pick.card {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.pick .cuisine {
+  padding: 16px 20px;
+}
+.pick a {
+  padding: 20px;
+  gap: 8px;
+}
+.pick a:hover h3 {
+  text-decoration: underline;
+}
+.dish {
+  scroll-margin-top: 96px;
+}
+.dish:target {
+  background: var(--mint);
+  border-radius: 12px;
+  padding-inline: 12px;
+}
+.narrow,
+.auth {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .welcomePanel form {
+    flex-wrap: wrap;
+  }
+  .welcomePanel form .btn {
+    width: 100%;
+  }
+  .dish .row {
+    flex-wrap: wrap;
   }
 }

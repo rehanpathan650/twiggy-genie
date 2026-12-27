@@ -401,7 +401,12 @@ export default function Chat({
               <Square />
             </button>
           ) : (
-            <button type="submit" disabled={!ready || !input.trim()} className="icon primary" aria-label="Send">
+            <button
+              type="submit"
+              disabled={!ready || !input.trim()}
+              className="icon primary"
+              aria-label="Send"
+            >
               <ArrowUp />
             </button>
           )}

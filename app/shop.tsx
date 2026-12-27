@@ -262,7 +262,12 @@ export function Receipt({
     </details>
   );
 }
-export function Checkout() {
+import { Places } from "./personal";
+export function Checkout({
+  places,
+}: {
+  places: React.ComponentProps<typeof Places>["places"];
+}) {
   const [preview, set] = useState<Result<"preview_order">>(),
     [error, fail] = useState(""),
     [busy, wait] = useState(false),
@@ -339,6 +344,7 @@ export function Checkout() {
                 </Link>
               </div>
               {preview.address}
+              <Places places={places} checkout />
             </section>
             <section className="card stack">
               <h2>{preview.restaurant}</h2>

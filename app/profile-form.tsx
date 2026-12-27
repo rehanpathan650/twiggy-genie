@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Check, MapPin } from "lucide-react";
@@ -39,6 +40,7 @@ export function ProfileForm({
   ]);
   const [diet, setDiet] = useState<Profile["diet"] | undefined>(initial?.diet);
   const [selected, choose] = useState(initial?.allergens ?? []);
+  const router = useRouter();
   const onboard = next !== undefined;
   function visible(i: number) {
     return !onboard || step === i;
@@ -82,7 +84,10 @@ export function ProfileForm({
           await post("profile", parsed.data);
           if (onboard)
             location.replace(next === "/onboarding" ? "/profile" : next!);
-          else save(true);
+          else {
+            save(true);
+            router.refresh();
+          }
         } catch (e) {
           fail(message(e));
         } finally {

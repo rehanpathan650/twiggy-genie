@@ -9,7 +9,12 @@ import {
 import { readCatalogue } from "../lib/domain/catalogue";
 import Demo from "./demo";
 export const metadata = { title: "Food ordering in your own words" };
-export default function Home() {
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { sessionUser } from "../lib/domain/accounts";
+export default async function Home() {
+  if (await sessionUser((await cookies()).get("twiggy")?.value))
+    redirect("/home");
   const { items, kitchens } = readCatalogue();
   const d = items.find((x) => x.id === "D0001")!;
   const r = kitchens.find((x) => x.id === d.restaurant_id)!;

@@ -143,6 +143,22 @@ export default function Directory({
           ? "Menus use your saved diet and allergens."
           : "Showing menus near the city centre. Sign in for personal filters and delivery estimates."}
       </p>
+      {signed && (
+        <div className="choices">
+          <Link href="/home" className="chip">
+            For you & favourites
+          </Link>
+          <Link
+            className="chip"
+            href={href({ sort: "eta", open: "yes", page: "1" })}
+          >
+            Fastest nearby
+          </Link>
+          <Link className="chip" href={href({ rating: "4", page: "1" })}>
+            4 stars & above
+          </Link>
+        </div>
+      )}
       <div className="wide">{form}</div>
       <div className="mobile">
         <Sheet title="Search and filter">{form}</Sheet>

@@ -48,6 +48,18 @@ Open http://localhost:3100. The migration service should exit successfully. Post
 
 The production cache uses PostgreSQL fallback. No paid Redis subscription is needed. Set AI_DISABLED=1 for deterministic testing. For structured interpretation set AI_MODEL and optionally AI_BASE_URL and AI_API_KEY for an OpenAI-compatible endpoint. FALLBACK_MODEL, FALLBACK_BASE_URL and FALLBACK_API_KEY configure a second provider. Without a custom endpoint the model uses AI Gateway. DAILY_LLM_CENTS controls the per-user reservation budget. The hosted gateway rejected inference with HTTP 403 during verification. Common requests work locally in code. Unrecognized phrasing may require clarification.
 
+## Accounts and email
+
+For Gmail SMTP, configure the server-only production variables GMAIL_USER, GMAIL_APP_PASSWORD and APP_ORIGIN. Use a dedicated sender with two-step verification and an app password. APP_ORIGIN is the canonical HTTPS origin. Set VERIFY_GMAIL=1 at build time to test authentication without sending mail. The build needs access to smtp.gmail.com on port 465 for this check. If Gmail is absent, RESEND_API_KEY and EMAIL_FROM enable the alternative provider.
+
+Use /login for password login or choose Email a code or magic link. Forgot password opens /access?purpose=reset. From Profile, choose Verify email while signed in. The code and link share a single ten-minute challenge. Requesting another replaces it. Resetting a password revokes existing sessions and assistant tokens. For local development only, set LOCAL_MAILBOX=1 and APP_ORIGIN=http://localhost:3102 with next dev. Messages appear in .next/local-inbox. Keep that directory private.
+
+The signed-in home at /home ranks available dishes using dietary eligibility, budget, previous orders, hearts, recent visits, time and ETA. Find saved addresses in Profile. Use the heart on a dish or restaurant to save it. Order placement still requires a fresh confirmation.
+
+To provision /admin, the operator must verify the intended account's email and explicitly set SUPER_ADMIN_USER_ID to its account UUID before deployment. No default administrator is assigned. Access is session-only. Dashboard views and access revocations are audited. Admins can review aggregate counts and revoke sessions, pending codes and tokens by account ID.
+
+Use MIGRATE_ONLY=1 with npm run db:setup for additive migrations without catalogue reseeding.
+
 ## Connect over MCP
 
 Use Streamable HTTP at https://twiggy-genie-3de69ab.vercel.app/mcp. From Connect, generate a named token and save it privately before leaving the page. In Cursor copy the generated configuration into your private MCP settings, enable Twiggy and refresh the tool list. Revoke unused tokens in Connect. Cursor and Claude Desktop have not been verified directly.

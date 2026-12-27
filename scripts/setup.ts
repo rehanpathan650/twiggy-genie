@@ -21,6 +21,10 @@ async function main() {
   try {
     const db = drizzle(pool);
     await migrate(db, { migrationsFolder: "drizzle" });
+    if (process.env.MIGRATE_ONLY === "1") {
+      console.log("Migrations applied");
+      return;
+    }
     console.log(JSON.stringify(await seed(db)));
     await invalidate();
   } finally {

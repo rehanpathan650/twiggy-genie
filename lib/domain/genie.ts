@@ -1,5 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { recommendations } from "./personal";
 import { db, getProfile } from "./accounts";
 import { conversations } from "./schema";
 import { localClient, problem, type Trace } from "../mcp";
@@ -137,6 +138,22 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
       turn.kind = "removed";
       return "Removed. Your cart is empty.";
     }
+    if (
+      /^(add that|add it|that one)[.!]?$/.test(t) &&
+      last?.kind === "results" &&
+      last.dish
+    ) {
+      const limits = state.filters ?? {};
+      await call("add_to_cart", {
+        dish_id: last.dish.id,
+        quantity: limits.quantity ?? 1,
+        max_total: limits.max_total,
+        max_eta: limits.max_eta,
+        exclude: limits.exclude,
+        diet: limits.diet,
+      });
+      return preview();
+    }
     const parsed = parse(t);
     let f: Filters = { ...state.filters, ...parsed };
     f.exclude = [
@@ -168,8 +185,27 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
       f.max_spice = prior.spice_level - 1;
     }
     const usual = /usual|repeat my order/.test(t);
+    const personal =
+      usual || /^(recommend|suggest|my favou?rites|what should i)/.test(t);
+    const person = personal ? await getProfile(userId) : null;
+    const memory = person ? await recommendations(userId, person) : null;
+    const familiar = memory?.picks
+      .filter((x) => x.repeats > 0)
+      .sort((a, b) => b.repeats - a.repeats)[0];
+    if (usual && !familiar)
+      return "I don’t have an available usual within your budget. Would you like suggestions instead?";
+    if (
+      usual &&
+      (f.query || f.cuisine || f.min_spice || f.max_spice !== undefined)
+    )
+      return "Do you want your usual dish or a new match for these preferences?";
     const repeat = usual
-      ? (await call("track_order")).items[0]
+      ? {
+          dish_id: familiar!.id,
+          quantity:
+            memory?.history.find((x) => x.dish_id === familiar!.id)?.quantity ??
+            1,
+        }
       : prior && /make it/.test(t)
         ? prior
         : null;
@@ -184,7 +220,7 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
       return "Which menu allergen should I exclude?";
     if (
       !edit &&
-      !usual &&
+      !personal &&
       choice === undefined &&
       !parsed.query &&
       !parsed.cuisine &&
@@ -200,6 +236,7 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
       if (hint.query) f.query = hint.query;
       if (hint.cuisine) f.cuisine = hint.cuisine;
     }
+    if (memory && person && !f.max_total) f.max_total = person.budget;
     f.quantity = count;
     state.filters = f;
     if (edit && prior && prior.members.length && !repeat)
@@ -221,6 +258,13 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
       return preview();
     }
     const matches = await call("search_restaurants", f);
+    if (memory) {
+      const scored = new Map(memory.picks.map((x) => [x.id, x.score]));
+      matches.restaurants.sort(
+        (a, b) =>
+          (scored.get(b.best_dish) ?? -100) - (scored.get(a.best_dish) ?? -100),
+      );
+    }
     turn.matches = matches;
     const restaurant = matches.restaurants.find(
       (r) => !cart.restaurant_id || edit || r.id === cart.restaurant_id,
@@ -246,9 +290,18 @@ export async function chat(userId: string, input: z.infer<typeof chatInput>) {
     );
     check(dish, "MISSING", "Menu changed. Please search again.");
     turn.dish = dish;
-    if (/^(show|list|browse|find|search|suggest)/.test(t)) {
+    if (personal || /^(show|list|browse|find|search|suggest)/.test(t)) {
       turn.kind = "results";
-      return "Here are the best matches. Tell me which dish to add.";
+      const pick = memory?.picks.find((x) => x.id === dish.id);
+      return (
+        dish.name +
+        " at " +
+        menu.name +
+        " · ₹" +
+        dish.price +
+        (pick ? " · " + pick.reason : "") +
+        ". Say “add that” to preview it."
+      );
     }
     await call("add_to_cart", {
       ...constraint,

@@ -66,7 +66,13 @@ const links = [
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const publicPage = ["/", "/login", "/signup", "/onboarding"].includes(path);
+  const publicPage = [
+    "/",
+    "/login",
+    "/signup",
+    "/access",
+    "/onboarding",
+  ].includes(path);
   return (
     <ThemeProvider attribute="class" defaultTheme="system">
       <a className="skip" href="#main">

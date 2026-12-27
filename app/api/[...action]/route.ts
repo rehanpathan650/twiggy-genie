@@ -1,4 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
+import { change, update, adminRevoke } from "../../../lib/domain/personal";
+import {
+  startInput,
+  finishInput,
+  requestEmail,
+  finishEmail,
+  mailReady,
+} from "../../../lib/domain/email";
+import { NextRequest, NextResponse, after } from "next/server";
 import { z } from "zod";
 import {
   credentials,
@@ -22,6 +30,7 @@ import {
   tokenUser,
 } from "../../../lib/domain/accounts";
 
+export const maxDuration = 60;
 const reply = (body: unknown, status = 200) =>
   NextResponse.json(body, {
     status,
@@ -80,6 +89,42 @@ export async function POST(req: NextRequest) {
       return response;
     }
     const session = req.cookies.get("twiggy")?.value;
+    if (action === "email/request") {
+      const input = startInput.parse(data);
+      await limit("mail-ip", ip, 12);
+      await limit("mail", input.email, 3);
+      if (!mailReady())
+        throw new AccountError(
+          503,
+          "Email delivery is not configured yet. Use your password to log in.",
+        );
+      const uid =
+        input.purpose === "verify" ? await sessionUser(session) : undefined;
+      if (input.purpose === "verify" && !uid) return unauthorized();
+      after(async () => {
+        try {
+          await requestEmail(input, uid ?? undefined);
+        } catch {
+          console.error("Transactional email delivery failed");
+        }
+      });
+      return ok();
+    }
+    if (action === "email/confirm") {
+      await limit("email-confirm", ip, 25);
+      const input = finishInput.parse(data);
+      const token = await finishEmail(
+        input,
+        (await sessionUser(session)) ?? undefined,
+      );
+      const response = ok();
+      if (token || input.purpose === "reset")
+        response.cookies.set("twiggy", token ?? "", {
+          ...cookie,
+          maxAge: token ? sessionAge : 0,
+        });
+      return response;
+    }
     if (action === "logout") {
       z.strictObject({}).parse(data);
       if (session) await logout(session);
@@ -90,6 +135,17 @@ export async function POST(req: NextRequest) {
     const uid = await sessionUser(session);
     if (!uid) return unauthorized();
     switch (action) {
+      case "personal":
+        await limit("personal", uid, 90);
+        await update(uid, change.parse(data));
+        return ok();
+      case "admin/revoke":
+        await limit("admin", uid, 5);
+        await adminRevoke(
+          uid,
+          z.strictObject({ target: z.uuid() }).parse(data).target,
+        );
+        return ok();
       case "profile":
         await saveProfile(uid, profileInput.parse(data));
         return ok();

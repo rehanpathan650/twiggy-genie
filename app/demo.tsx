@@ -29,15 +29,13 @@ export default function Demo({
   useGSAP(
     () => {
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        gsap
-          .timeline()
-          .from("[data-step]", {
-            y: 10,
-            opacity: 0.55,
-            duration: 0.24,
-            ease: "power2.out",
-            stagger: 0.12,
-          });
+        gsap.timeline().from("[data-step]", {
+          y: 10,
+          opacity: 0.55,
+          duration: 0.24,
+          ease: "power2.out",
+          stagger: 0.12,
+        });
     },
     { scope: root },
   );

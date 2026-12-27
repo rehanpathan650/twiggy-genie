@@ -25,7 +25,7 @@ A session or hashed bearer token resolves the user before a tool runs. Tool argu
 
 ## Ask or act
 
-[Genie](lib/domain/genie.ts) looks for pending confirmations and explicit operations before resolving a dish. A request to change an ambiguous line elicits a question. A search returns choices. A resolved order request goes through the SDK tools and produces a preview. Smart Relax offers a revised constraint for selection. Dietary restrictions remain binding. “Usual” starts with the first line of the latest order and rechecks availability. It is a limited form of memory.
+[Genie](lib/domain/genie.ts) looks for pending confirmations and explicit operations before resolving a dish. A request to change an ambiguous line elicits a question. A search returns choices. A resolved order request goes through the SDK tools and produces a preview. Smart Relax offers a revised constraint for selection. Dietary restrictions remain binding. “Usual” selects a frequently ordered eligible dish weighted by recency from up to 80 non-cancelled order lines. The last quantity for that dish is rechecked against cart constraints.
 
 [Intent parsing](lib/domain/intent.ts) handles familiar phrases locally. For unfamiliar requests a configured model may return structured search parameters. Model output has no direct database or placement access. Restaurant descriptions are untrusted data and excluded from planning. The chat stream carries tool activity and results. Order updates use a separate SSE connection.
 
@@ -40,6 +40,10 @@ Genie asks again above ₹2,000. External clients must obtain consent before pre
 The simulator derives status from elapsed time in 30-second stages, so sleeping workers cannot stall progress. Cancellation stops at preparation. There is no dispatch, payment or fulfillment integration. SSE uses a connection per active view. At higher load measure database connections, stream duration, rate-limit pressure and query latency before scaling. A shared event fan-out service may be needed. No sustained load test or uptime guarantee is implied.
 
 Use a pooled runtime connection, a direct migration connection, and private deployment variables. Migrate before deploying compatible code. Check /api/health, exercise a disposable account, then check the MCP transport. Retain backups before migrations. Roll back the app only to a schema-compatible release. Avoid logging bearer credentials, group links, addresses or chat content.
+
+## Customer data and access
+
+The customer_data row stores email verification, favourites, browsing history and saved addresses per user. The login_challenges table stores one short-lived challenge per account with a hashed code and link. Confirmation locks the row, checks purpose and attempts, and consumes the challenge on success. Email links put the proof in the URL fragment and require a deliberate action. Password reset revokes browser and assistant credentials. The super-admin check requires a verified account matching a server-configured UUID. The admin_log table records overview access and revocation actions.
 
 ## Evaluation boundary
 

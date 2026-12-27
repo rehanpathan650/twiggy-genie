@@ -56,6 +56,8 @@ export const tokenId = z.strictObject({ id: z.uuid() });
 export function destination(value: unknown) {
   return typeof value === "string" &&
     ([
+      "/home",
+      "/admin",
       "/genie",
       "/checkout",
       "/orders",
@@ -67,5 +69,7 @@ export function destination(value: unknown) {
     ].includes(value) ||
       /^\/(orders\/[0-9a-f-]{36}|restaurants\/R\d{3})$/.test(value))
     ? value
-    : "/profile";
+    : value === undefined
+      ? "/home"
+      : "/profile";
 }
