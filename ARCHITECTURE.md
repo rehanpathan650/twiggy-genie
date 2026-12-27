@@ -13,6 +13,16 @@ A session or hashed bearer token resolves the user before a tool runs. Tool argu
 
 [Drizzle tables](lib/domain/schema.ts) separate accounts, profiles, sessions, tokens, restaurant and dish records, carts and lines, approvals, orders and conversation history. Catalogue IDs come from the supplied files. Prices use integer rupees. The seed upserts by ID, so rerunning it resets catalogue edits. Receipts retain the checked order details. PostgreSQL owns durable state. Redis is optional and a cache miss reads through to the database.
 
+### Data model
+
+| Relationship | Purpose |
+| --- | --- |
+| users → profiles, sessions, api_tokens, conversations | A user's preferences and history stay scoped to their identity. Browser and assistant credentials are separate. |
+| restaurants → dishes | Each dish belongs to one restaurant. Availability, diet, allergens and price are checked during ordering. |
+| carts → cart_items → dishes | One active basket per owner. Group links allow restricted guest contributions. |
+| confirmations → orders → order_items | One confirmation can authorize at most one order. The checked receipt and purchased items survive later cart edits. |
+| rate_limits | Durable counters support request limits when Redis is absent. |
+
 ## Ask or act
 
 [Genie](lib/domain/genie.ts) looks for pending confirmations and explicit operations before resolving a dish. A request to change an ambiguous line elicits a question. A search returns choices. A resolved order request goes through the SDK tools and produces a preview. Smart Relax offers a revised constraint for selection. Dietary restrictions remain binding. “Usual” starts with the first line of the latest order and rechecks availability. It is a limited form of memory.
