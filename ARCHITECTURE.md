@@ -30,3 +30,7 @@ Genie asks again above ₹2,000. External clients must obtain consent before pre
 The simulator derives status from elapsed time in 30-second stages, so sleeping workers cannot stall progress. Cancellation stops at preparation. There is no dispatch, payment or fulfillment integration. SSE uses a connection per active view. At higher load measure database connections, stream duration, rate-limit pressure and query latency before scaling. A shared event fan-out service may be needed. No sustained load test or uptime guarantee is implied.
 
 Use a pooled runtime connection, a direct migration connection, and private deployment variables. Migrate before deploying compatible code. Check /api/health, exercise a disposable account, then check the MCP transport. Retain backups before migrations. Roll back the app only to a schema-compatible release. Avoid logging bearer credentials, group links, addresses or chat content.
+
+## Evaluation boundary
+
+[The evaluator](scripts/eval.ts) issues a separate bearer token per fixture, calls the chat route and compares the resulting cart and order state with the intent criteria. The [repeat local run](reports/eval.json) passed 35 of 40 first turns with zero measured violations and 3.125 tool calls per request. It used deterministic parsing. The [MCP smoke test](scripts/mcp-smoke.ts) separately verified all eight tools over deployed Streamable HTTP, including simulated placement and cancellation.
