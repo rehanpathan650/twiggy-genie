@@ -10,7 +10,8 @@
 .egg{color:var(--muted)}.egg:before{height:10px;width:6px}
 .timeline{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .timeline li{display:flex;gap:8px;align-items:center;text-transform:capitalize;font-size:14px}.timeline li svg{border:1px solid var(--muted);border-radius:50%;color:transparent}.timeline .done svg{background:var(--green);color:var(--on);border-color:var(--green)}
-.chatLayout .side a.primary{background:var(--mint);color:var(--green)}.chatLayout{display:grid;grid-template-columns:208px minmax(0,1fr) 312px;gap:28px;align-items:start}
+.chatLayout .side a.primary{background:var(--mint);color:var(--green)}@media(prefers-reduced-motion:reduce){.flow article,.sheet>div,.timeline li,.progress div,.stack>div:not(.progress){opacity:1!important;transform:none!important}.progress div{height:4px}}
+.chatLayout{display:grid;grid-template-columns:208px minmax(0,1fr) 312px;gap:28px;align-items:start}
 .history{max-height:72dvh;overflow:auto}
 .thread{text-align:left;padding:12px;font-size:14px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat{display:flex;flex-direction:column;gap:12px;min-height:520px;height:calc(100dvh - 152px);border-inline:1px solid var(--line);padding:0 28px}

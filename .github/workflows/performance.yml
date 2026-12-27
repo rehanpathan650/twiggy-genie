@@ -1,0 +1,25 @@
+name: Live mobile audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/performance.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install lighthouse https://twiggy-genie-3de69ab.vercel.app --only-categories=performance,accessibility --chrome-flags="--headless --no-sandbox" --output=json --output-path=./audit.json --quiet
+      - run: node -e "const r=require('./audit.json'); console.log(r.categories.performance.score,r.categories.accessibility.score,r.audits['largest-contentful-paint'].displayValue)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-audit
+          path: audit.json

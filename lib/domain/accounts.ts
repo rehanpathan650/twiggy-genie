@@ -13,7 +13,7 @@ export function db() {
   pool ??= new Pool({
     connectionString: z
       .url({ protocol: /^postgres(ql)?$/ })
-      .parse(process.env.DATABASE_URL),
+      .parse(process.env.DATABASE_URL).replace(/sslmode=require(?=&|$)/,'sslmode=verify-full'),
     max: 4,
     connectionTimeoutMillis: 10000,
     idleTimeoutMillis: 10000,
