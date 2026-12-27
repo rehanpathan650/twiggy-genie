@@ -5,6 +5,7 @@ import { Pool } from "pg";
 import { z } from "zod";
 import { seed } from "../lib/domain/seed";
 
+import {invalidate} from '../lib/domain/redis'
 async function main() {
   loadEnvConfig(process.cwd());
   const url = z
@@ -19,7 +20,7 @@ async function main() {
   try {
     const db = drizzle(pool);
     await migrate(db, { migrationsFolder: "drizzle" });
-    console.log(JSON.stringify(await seed(db)));
+    console.log(JSON.stringify(await seed(db))); await invalidate()
   } finally {
     await pool.end();
   }
@@ -28,3 +29,4 @@ main().catch((error) => {
   console.error("Database setup failed", error.code ?? error.name);
   process.exitCode = 1;
 });
+

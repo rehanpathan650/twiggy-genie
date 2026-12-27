@@ -7,8 +7,9 @@ import { z } from "zod";
 import { apiTokens, users, profiles, sessions, rateLimits } from "./schema";
 import { cities, type Profile } from "./inputs";
 
+import {countRequests} from './redis'
 let pool: Pool | undefined;
-function db() {
+export function db() {
   pool ??= new Pool({
     connectionString: z
       .url({ protocol: /^postgres(ql)?$/ })
@@ -35,6 +36,7 @@ const expiry = (seconds: number) => new Date(Date.now() + seconds * 1000);
 
 export async function limit(scope: string, source: string, max: number) {
   const key = digest(scope + ":" + source);
+  const redisHits=await countRequests(key);if(redisHits!==null){if(redisHits>max)throw new AccountError(429,"Too many requests.");return}
   const expired = sql`${rateLimits.expiresAt} <= now()`;
   const [row] = await db()
     .insert(rateLimits)
@@ -219,3 +221,5 @@ export async function revoke(userId: string, id: string) {
     .returning({ id: apiTokens.id });
   if (!changed.length) throw new AccountError(404, "Token not found.");
 }
+
+
