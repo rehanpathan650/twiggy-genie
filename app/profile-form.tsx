@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { motion } from "motion/react";
+import {motion} from 'motion/react'
 import { Check, MapPin } from "lucide-react";
 import {
   cities,
@@ -94,7 +94,7 @@ export function ProfileForm({
         <div aria-live="polite">
           <small>Step {step + 1} of 4</small>
           <div className="progress">
-            <motion.div animate={{ scaleX: (step + 1) / 4 }} />
+            <motion.div transition={{duration:.2,ease:"easeOut"}} animate={{ scaleX: (step + 1) / 4 }} />
           </div>
           <h1>{titles[step]}</h1>
         </div>

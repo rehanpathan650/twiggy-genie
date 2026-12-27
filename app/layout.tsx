@@ -1,4 +1,5 @@
-import "@fontsource-variable/plus-jakarta-sans/index.css";
+import localFont from 'next/font/local'
+const jakarta=localFont({src:'../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',weight:'200 800',display:'swap'})
 import "./globals.css";
 import { Shell } from "./ui";
 export const metadata = {
@@ -9,9 +10,10 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body className={jakarta.className}>
         <Shell>{children}</Shell>
       </body>
     </html>
   );
 }
+import './store.css';

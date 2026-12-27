@@ -13,7 +13,10 @@
     "test": "vitest run tests",
     "db:generate": "drizzle-kit generate",
     "db:setup": "tsx scripts/setup.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "eval": "tsx scripts/eval.ts",
+    "lint": "biome lint --diagnostic-level=error app lib scripts tests e2e",
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.96",

@@ -1,76 +1,26 @@
-import { readCatalogue } from "../lib/domain/catalogue";
-import Cities from "./cities";
-
-export default function Home() {
-  const { kitchens, items } = readCatalogue();
-  const cities = Array.from(new Set(kitchens.map((r) => r.city))).map(
-    (city) => ({
-      city,
-      restaurants: kitchens
-        .filter((r) => r.city === city)
-        .map((r) => ({
-          id: r.id,
-          name: r.name,
-          cuisine: r.cuisine,
-          rating: r.rating,
-          dishes: items.filter((d) => d.restaurant_id === r.id).length,
-        })),
-    }),
-  );
-  return (
-    <div className="catalogue">
-      <section className="intro">
-        <div>
-          <p>INDIA &nbsp; / &nbsp; {cities.length} CITIES</p>
-          <h1>
-            What’s cooking
-            <br />
-            in <em>your city?</em>
-          </h1>
-          <div>
-            {kitchens.length} restaurants ·{" "}
-            {items.length.toLocaleString("en-IN")} dishes
-          </div>
-          <a className="btn primary mt-6" href="/signup">
-            Create your profile →
-          </a>
-        </div>
-        <svg viewBox="0 0 300 240" aria-hidden="true">
-          <circle cx="148" cy="118" r="108" fill="#f5c95c" />
-          <path
-            d="M65 115Q88 50 120 86T195 59M126 116Q115 56 175 93T232 82M90 119Q115 75 150 102T222 77"
-            fill="none"
-            stroke="#fff6df"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-          <path
-            d="M150 113L262 13M173 115L280 39"
-            stroke="#213d31"
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-          <path
-            d="M40 109H260Q250 170 181 192H119Q53 171 40 109"
-            fill="#de4e26"
-          />
-          <path
-            d="M48 129H252M111 194H190"
-            stroke="#213d31"
-            strokeWidth="9"
-            strokeLinecap="round"
-          />
-          <path
-            d="M122 145Q150 177 178 145"
-            stroke="#fff6df"
-            strokeWidth="6"
-            fill="none"
-            strokeLinecap="round"
-          />
-        </svg>
-      </section>
-      <Cities cities={cities} />
-      <footer>Sample menus · Ordering is not available yet.</footer>
-    </div>
-  );
+import Link from 'next/link'
+import {ArrowRight,MessagesSquare,ShieldCheck,ClipboardCheck,PlugZap} from 'lucide-react'
+import {readCatalogue} from '../lib/domain/catalogue'
+import Demo from './demo'
+export const metadata={title:'Food ordering in your own words'}
+export default function Home(){
+ const {items,kitchens}=readCatalogue()
+ const d=items.find(x=>x.id==='D0001')!
+ const r=kitchens.find(x=>x.id===d.restaurant_id)!
+ return <div className="home">
+ <section className="hero">
+ <div className="lead">
+ <div className="eyebrow"><span/> Food delivery assistant</div>
+ <h1>Food ordering,<br/><em>in your own words.</em></h1>
+ <p>Tell Genie what you’re craving, what to avoid and how much to spend. Review every dish before you confirm.</p>
+ <div className="choices"><Link prefetch={false} className="btn primary" href="/genie">Try Genie <ArrowRight size={20}/></Link><Link prefetch={false} className="btn outlineBtn" href="/restaurants">Browse restaurants</Link></div>
+ <small>{kitchens.length} restaurants · {items.length.toLocaleString('en-IN')} dishes · {new Set(kitchens.map(x=>x.city)).size} cities</small>
+ </div>
+ <Demo dish={d.name} price={d.price} time={d.prep_minutes} kitchen={r.name}/>
+ </section>
+ <section className="steps"><h2>How it works</h2><div className="kitchens">
+ {[[MessagesSquare,'Ask Genie','Start with a dish or describe your budget, diet and delivery time.'],[ShieldCheck,'Review the details','Check the basket, estimated arrival and ingredient notes on your Safety Receipt.'],[ClipboardCheck,'Confirm your order','Approve the exact total, then follow your simulated delivery in real time.']].map(([Icon,title,text])=>{const StepIcon=Icon as typeof ShieldCheck;return <article className="stack" key={String(title)}><StepIcon/><h3>{String(title)}</h3><p>{String(text)}</p></article>})}
+ </div></section>
+ <section className="card tint between flex-wrap gap-6"><div className="stack"><h2>Bring Twiggy to your assistant</h2><p>Use a private MCP token to browse, review and order.</p></div><Link prefetch={false} className="btn outlineBtn" href="/connect"><PlugZap size={20}/>Connect your assistant</Link></section>
+ <footer className="between flex-wrap gap-4"><small>Simulated orders only. No charges or real deliveries.</small><small>Allergens are restaurant-reported. Cross-contact is possible.</small></footer></div>
 }

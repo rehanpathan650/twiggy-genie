@@ -8,10 +8,10 @@ export default async function Page() {
     <div className="narrow stack">
       <h1>Connect your assistant</h1>
       <p>
-        Prepare a private token for your MCP client. The ordering server is
-        scheduled for Phase 4. Connections won’t work yet.
+        Create a private token for your MCP client. Use Streamable HTTP at /mcp with bearer authentication.
       </p>
       <Tokens initial={await listTokens(uid)} />
     </div>
   );
 }
+

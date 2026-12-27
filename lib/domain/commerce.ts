@@ -18,15 +18,17 @@ async function snapshot(tx:Tx,p:typeof profiles.$inferSelect,strict:boolean){
  const checks:z.output<typeof receiptSchema>['checks']=[]
  const warnings=new Set<string>()
  let total=0,eta=0
+ const everyone=rows.flatMap(({line})=>guests.parse(line.members))
  const items=rows.map(({line,d,r})=>{
  const members=guests.parse(line.members)
- const reason=blocked(d,p,f)||members.map(m=>blocked(d,m)).find(Boolean)
+ const eaters=members.some(m=>m.shared)?everyone:members
+ const reason=blocked(d,p,f)||eaters.map(m=>blocked(d,m)).find(Boolean)
  const time=travel(r,p)+d.prep_minutes
  const issues=[reason,r.city!==p.city||r.id!==cart.restaurantId?'Outside your delivery area':'',!isOpen(r)?'Restaurant closed':'',time>(f.max_eta??Infinity)?'Delivery deadline exceeded':''].filter(Boolean)
  for(const issue of issues)if(issue){warnings.add(issue);if(strict)check(false,'BLOCKED',issue)}
  total+=line.quantity*d.price
  eta=Math.max(eta,time)
- for(const [rule,fields] of Object.entries({Diet:[p.diet,f.diet,d.veg_type,d.jain_friendly?'Jain friendly':'',...members.map(m=>m.diet)].filter(Boolean).join(' · '),Allergens:'Excluded: '+[...p.allergens,...(f.exclude??[]),...members.flatMap(m=>m.allergens)].join(', ')+' / Listed: '+(tags(d).join(', ')||'none'),Availability:r.name+' · '+r.open_hours+' IST',ETA:d.prep_minutes+' min prep + '+(time-d.prep_minutes)+' min travel'}))checks.push({rule,item:d.id,outcome:'pass',fields})
+ for(const [rule,fields] of Object.entries({Diet:[p.diet,f.diet,d.veg_type,d.jain_friendly?'Jain friendly':'',...eaters.map(m=>m.diet)].filter(Boolean).join(' · '),Allergens:'Excluded: '+[...p.allergens,...(f.exclude??[]),...eaters.flatMap(m=>m.allergens)].join(', ')+' / Listed: '+(tags(d).join(', ')||'none'),Availability:r.name+' · '+r.open_hours+' IST',ETA:d.prep_minutes+' min prep + '+(time-d.prep_minutes)+' min travel'}))checks.push({rule,item:d.id,outcome:'pass',fields})
  return {dish_id:d.id,name:d.name,price:d.price,quantity:line.quantity,spice_level:d.spice_level,allergens:tags(d),members:members.map(m=>m.name)}
  })
  if(total>(cart?.requestBudget??Infinity)){
@@ -77,6 +79,7 @@ async function run(uid:string,name:Tool|'clear'|'reorder',raw:unknown,guest?:{ha
  check(o,'NOT_FOUND','No order found.')
  if(name==='reorder'){
  const lines=await tx.select().from(orderItems).where(eq(orderItems.orderId,o.id))
+ await tx.delete(groups).where(eq(groups.userId,uid))
  await tx.delete(carts).where(eq(carts.userId,uid))
  const [cart]=await tx.insert(carts).values({userId:uid,restaurantId:o.restaurantId}).returning()
  await tx.insert(cartItems).values(lines.map(l=>({cartId:cart.id,dishId:l.dishId,quantity:l.quantity,members:l.members})))
@@ -91,6 +94,7 @@ async function run(uid:string,name:Tool|'clear'|'reorder',raw:unknown,guest?:{ha
  return details(tx,o)
  }
  if(name==='clear'){
+ await tx.delete(groups).where(eq(groups.userId,uid))
  await tx.delete(carts).where(eq(carts.userId,uid));await invalidate(tx,uid)
  return (await snapshot(tx,p,false)).summary
  }
@@ -102,7 +106,7 @@ async function run(uid:string,name:Tool|'clear'|'reorder',raw:unknown,guest?:{ha
  check(c&&!guest,'EMPTY','Cart is empty.')
  await tx.delete(cartItems).where(and(eq(cartItems.cartId,c.id),eq(cartItems.dishId,f.dish_id)))
  const {summary}=await snapshot(tx,p,false)
- if(!summary.items.length)await tx.delete(carts).where(eq(carts.id,c.id))
+ if(!summary.items.length){await tx.delete(groups).where(eq(groups.userId,uid));await tx.delete(carts).where(eq(carts.id,c.id))}
  return (await snapshot(tx,p,false)).summary
  }
  const [d]=await tx.select().from(dishes).where(eq(dishes.id,f.dish_id)).for('share')
@@ -114,7 +118,7 @@ async function run(uid:string,name:Tool|'clear'|'reorder',raw:unknown,guest?:{ha
  const rank=['jain','veg','eggetarian','nonveg']
  const diet=[old.diet,f.diet].filter(Boolean).sort((a,b)=>rank.indexOf(a!)-rank.indexOf(b!))[0]
  const constraints={requestBudget:isFinite(budget)?budget:null,restrictions:{diet,exclude:[...new Set([...(old.exclude??[]),...(f.exclude??[])])],max_eta:isFinite(eta)?eta:undefined}}
- if(f.replace_cart&&!guest)await tx.delete(carts).where(eq(carts.userId,uid))
+ if(f.replace_cart&&!guest){await tx.delete(groups).where(eq(groups.userId,uid));await tx.delete(carts).where(eq(carts.userId,uid))}
  if(!c||f.replace_cart&&!guest){
  ;[c]=await tx.insert(carts).values({userId:uid,restaurantId:d.restaurant_id,...constraints}).returning()
  }else{

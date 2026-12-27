@@ -6,7 +6,7 @@ export type Dish=typeof dishes.$inferSelect
 export type Person=Pick<typeof profiles.$inferSelect,'city'|'lat'|'lng'|'diet'|'allergens'|'budget'>
 const name=z.string().trim().min(1).max(120)
 const price=z.int().min(0).max(1000000)
-export const member=preferences.pick({diet:true,allergens:true}).extend({name:name.max(40)})
+export const member=preferences.pick({diet:true,allergens:true}).extend({name:name.max(40),shared:z.boolean().default(false)})
 export const restrictions=z.strictObject({diet:z.enum(diets).optional(),exclude:preferences.shape.allergens.optional(),max_total:price.optional(),max_eta:z.int().min(0).max(1440).optional()})
 export const filters=restrictions.extend({city:name.optional(),cuisine:name.optional(),query:name.optional(),veg:z.boolean().optional(),max_price:price.optional(),min_rating:z.number().min(0).max(5).optional(),min_spice:z.int().min(0).max(5).optional(),max_spice:z.int().min(0).max(5).optional(),quantity:z.int().min(1).max(100).optional(),sort:z.enum(['rating','price','eta']).optional(),include_closed:z.boolean().optional()})
 export type Filters=z.output<typeof filters>
@@ -30,6 +30,14 @@ export function isOpen(r:Pick<Restaurant,'is_open'|'open_hours'>,time=Date.now()
  const [start,end]=r.open_hours.split('-').map(x=>Number(x.slice(0,2))*60+Number(x.slice(-2)))
  const now=(Math.floor(time/60000)+330)%1440
  return r.is_open&&(start>end?now>=start||now<end:now>=start&&now<end)
+}
+export function nextOpening(r:Pick<Restaurant,'is_open'|'open_hours'>,now=Date.now()){
+ if(!r.is_open)return 'Reopening time unavailable'
+ if(isOpen(r,now))return ''
+ const start=r.open_hours.slice(0,5)
+ const minutes=Number(start.slice(0,2))*60+Number(start.slice(3))
+ const today=(Math.floor(now/60000)+330)%1440
+ return 'Opens '+(today<minutes?'today':'tomorrow')+' at '+start+' IST'
 }
 export function travel(r:Pick<Restaurant,"lat"|"lng">,p:Person){
  const rad=Math.PI/180
@@ -69,7 +77,7 @@ export const lineSchema=z.object({dish_id:name,name,quantity:z.int(),price:z.int
 export const cartSchema=z.object({items:z.array(lineSchema),total:z.int(),eta_minutes:z.int(),restaurant_id:z.string(),restaurant:z.string(),budget:z.int(),request_budget:z.number().nullable(),warnings:z.array(z.string())})
 export const previewSchema=cartSchema.extend({address:z.string(),confirmation_id:z.uuid(),expires_at:z.string(),extra_confirmation:z.boolean(),over_budget:z.boolean(),safety_receipt:receiptSchema})
 export const orderSchema=z.object({order_id:z.uuid(),status:name,total:z.int(),created_at:z.string(),address:z.string(),restaurant:name,restaurant_id:name,eta_minutes:z.int(),items:z.array(lineSchema.pick({dish_id:true,name:true,price:true,quantity:true,members:true})),safety_receipt:receiptSchema})
-export const kitchenSchema=z.object({id:name,name,city:name,cuisine:name,is_open:z.boolean(),open_hours:name,rating:z.number(),min_price:z.number(),eta_minutes:z.number(),best_dish:name})
+export const kitchenSchema=z.object({id:name,name,city:name,cuisine:name,is_open:z.boolean(),open_hours:name,next_open:z.string(),rating:z.number(),min_price:z.number(),eta_minutes:z.number(),best_dish:name})
 export const menuItem=z.object({id:name,name,restaurant_id:name,veg_type:name,jain_friendly:z.boolean(),spice_level:z.number(),price:z.number(),prep_minutes:z.number(),rating:z.number(),allergens:z.array(z.string()),eta_minutes:z.number(),blocked_reason:z.string()})
 export const results={
  search_restaurants:z.object({restaurants:z.array(kitchenSchema),relaxations:z.array(z.object({field:name,value:z.union([z.number(),z.string()]),count:z.int(),label:name}))}),

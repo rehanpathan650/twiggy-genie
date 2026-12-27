@@ -1,7 +1,7 @@
 import {eq} from 'drizzle-orm'
 import {db} from './accounts'
 import {restaurants,dishes} from './schema'
-import {blocked,travel,isOpen,tags,type Filters,type Person,type Dish,type Restaurant,check} from './rules'
+import {blocked,travel,isOpen,nextOpening,tags,type Filters,type Person,type Dish,type Restaurant,check} from './rules'
 import {cached} from './redis'
 
 export async function catalogue(city:string){
@@ -22,7 +22,7 @@ export async function discover(p:Person,f:Filters,restaurantId?:string){
  const matches=f.city===undefined||f.city.toLowerCase()===p.city.toLowerCase()
  const list=menus.map(({r,items})=>{
  const open=isOpen(r), trip=travel(r,p)
- return {...r,is_open:open,dishes:items.map(d=>({...d,allergens:tags(d),eta_minutes:d.prep_minutes+trip,blocked_reason:blocked(d,p,f)||(!open?'Restaurant closed':'')}))}
+ return {...r,next_open:nextOpening(r),is_open:open,dishes:items.map(d=>({...d,allergens:tags(d),eta_minutes:d.prep_minutes+trip,blocked_reason:blocked(d,p,f)||(!open?'Restaurant closed':'')}))}
  })
  if(restaurantId){
  const menu=list.find(r=>r.id===restaurantId)
@@ -38,7 +38,7 @@ export async function discover(p:Person,f:Filters,restaurantId?:string){
  const selected=candidates.filter(c=>fits(c,f))
  const hits=list.flatMap(r=>{
  const ds=selected.filter(c=>c.r.id===r.id).map(c=>c.d).sort((a,b)=>b.rating-a.rating||a.price-b.price)
- return ds.length?[{id:r.id,name:r.name,city:r.city,cuisine:r.cuisine,rating:r.rating,is_open:r.is_open,open_hours:r.open_hours,min_price:Math.min(...ds.map(d=>d.price)),eta_minutes:Math.min(...ds.map(d=>d.eta_minutes)),best_dish:ds[0].id}]:[]
+ return ds.length?[{id:r.id,name:r.name,city:r.city,cuisine:r.cuisine,rating:r.rating,is_open:r.is_open,open_hours:r.open_hours,next_open:r.next_open,min_price:Math.min(...ds.map(d=>d.price)),eta_minutes:Math.min(...ds.map(d=>d.eta_minutes)),best_dish:ds[0].id}]:[]
  }).sort((a,b)=>Number(b.is_open)-Number(a.is_open)||(f.sort==='eta'?a.eta_minutes-b.eta_minutes:f.sort==='price'?a.min_price-b.min_price:b.rating-a.rating))
  const relaxations:{field:string,value:number|string,count:number,label:string}[]=[]
  if(!hits.length){
