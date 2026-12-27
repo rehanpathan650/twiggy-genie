@@ -14,9 +14,10 @@ export default function Cities({ cities }: { cities: City[] }) {
   const [selected, select] = useState(cities[0]);
   return (
     <>
-      <nav aria-label="Select a city">
+      <div className="choices" role="group" aria-label="Select a city">
         {cities.map((c) => (
           <button
+            className="chip"
             key={c.city}
             aria-pressed={selected.city === c.city}
             onClick={() => select(c)}
@@ -24,13 +25,13 @@ export default function Cities({ cities }: { cities: City[] }) {
             {c.city}
           </button>
         ))}
-      </nav>
+      </div>
       <h2 aria-live="polite">
         {selected.restaurants.length} restaurants in {selected.city}
       </h2>
       <ul>
         {selected.restaurants.map((r) => (
-          <li key={r.id}>
+          <li className="card" key={r.id}>
             <span aria-label={"Rating " + r.rating}>
               ★ {r.rating.toFixed(1)}
             </span>

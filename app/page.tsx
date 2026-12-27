@@ -18,14 +18,8 @@ export default function Home() {
     }),
   );
   return (
-    <main>
-      <header>
-        <strong>
-          twiggy<span>✳</span> genie
-        </strong>
-        <small>Catalogue preview</small>
-      </header>
-      <section>
+    <div className="catalogue">
+      <section className="intro">
         <div>
           <p>INDIA &nbsp; / &nbsp; {cities.length} CITIES</p>
           <h1>
@@ -37,6 +31,9 @@ export default function Home() {
             {kitchens.length} restaurants ·{" "}
             {items.length.toLocaleString("en-IN")} dishes
           </div>
+          <a className="btn primary mt-6" href="/signup">
+            Create your profile →
+          </a>
         </div>
         <svg viewBox="0 0 300 240" aria-hidden="true">
           <circle cx="148" cy="118" r="108" fill="#f5c95c" />
@@ -74,6 +71,6 @@ export default function Home() {
       </section>
       <Cities cities={cities} />
       <footer>Sample menus · Ordering is not available yet.</footer>
-    </main>
+    </div>
   );
 }

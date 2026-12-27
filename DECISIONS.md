@@ -11,3 +11,13 @@
 - Use a separate one-shot migration service and a non-root standalone runtime. Two image targets share dependencies and the running web image excludes migration tooling.
 - Bind local HTTP on 3100 to avoid a collision with the earlier server. Keep the database and cache off host ports.
 - Use PGlite for repeatable schema tests and Compose for real service checks. Embedded tests alone cannot prove network or pool behavior.
+
+## Phase 2
+
+- Use dedicated session rows and hashed API tokens, enabling independent revocation at the cost of a database read on authentication.
+- Use bcryptjs for Node portability with cost 12 and enforce its input byte limit. Login costs CPU even for unknown accounts.
+- Use PostgreSQL upserts for shared rate limits until Redis arrives. This adds writes but works across serverless instances.
+- Signup precedes onboarding. An interrupted signup can resume from login. Token creation requires a saved profile.
+- Without an eval address, use an explicit centre point for each city. Browser users can enter coordinates or grant one-time location access. Coordinates are not geocoded from text.
+- Start with the approved visual tokens on account screens. Navigation only exposes routes available in Phase 2. The complete redesign follows the updated Phase 9 plan.
+- Provision the free Neon tier in Singapore and keep migration and pooled runtime URLs separate. Network and cold-start latency remain possible.

@@ -1,16 +1,17 @@
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import "./globals.css";
+import { Shell } from "./ui";
 export const metadata = {
-  title: "Twiggy Genie • City menus",
-  description: "Explore the Twiggy food catalogue across six Indian cities.",
+  title: { default: "Twiggy Genie", template: "%s · Twiggy Genie" },
+  description:
+    "Explore menus and discover food across six Indian cities with Twiggy Genie.",
 };
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Shell>{children}</Shell>
+      </body>
     </html>
   );
 }

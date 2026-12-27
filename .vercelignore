@@ -7,3 +7,5 @@ data/*.csv
 tests
 *.tsbuildinfo
 .git
+test-results/
+playwright-report/

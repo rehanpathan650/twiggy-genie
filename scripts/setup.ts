@@ -9,7 +9,7 @@ async function main() {
   loadEnvConfig(process.cwd());
   const url = z
     .url({ protocol: /^postgres(ql)?$/ })
-    .parse(process.env.DATABASE_URL);
+    .parse(process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL);
   const pool = new Pool({
     connectionString: url,
     max: 2,

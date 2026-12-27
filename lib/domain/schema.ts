@@ -197,3 +197,23 @@ export const orderItems = pgTable(
     check("valid_order_line", sql`${t.quantity}>0 AND ${t.unitPrice}>0`),
   ],
 );
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    hash: text().primaryKey(),
+    userId: owner(),
+    expiresAt: expires(),
+  },
+  (t) => [index("session_expiry").on(t.expiresAt)],
+);
+
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    key: text().primaryKey(),
+    hits: integer().notNull(),
+    expiresAt: expires(),
+  },
+  (t) => [index("rate_limit_expiry").on(t.expiresAt)],
+);
